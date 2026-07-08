@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Best Cats in the World · for Taif</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Caveat:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf3e7;
+    --ink:#3f3428;
+    --soft:#8a7a66;
+    --accent:#c96f4a;
+    --leaf:#7d925c;
+    --card:#fffdf7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(#e9dcc5 1px, transparent 1.4px);
+    background-size:26px 26px;
+    color:var(--ink);
+    font-family:'Fraunces', Georgia, serif;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;margin-bottom:64px;position:relative}
+  .bism{
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.5rem;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  h1{
+    font-size:clamp(2.4rem,7vw,4.2rem);
+    font-weight:900;
+    line-height:1.05;
+    letter-spacing:-.02em;
+  }
+  h1 .hl{
+    position:relative;
+    white-space:nowrap;
+  }
+  h1 .hl::after{
+    content:"";
+    position:absolute;left:-2%;right:-2%;bottom:6%;
+    height:.38em;
+    background:#f3c98b;
+    z-index:-1;
+    transform:rotate(-1.2deg);
+    border-radius:3px;
+  }
+  .sub{
+    font-family:'Caveat', cursive;
+    font-size:clamp(1.4rem,3.5vw,1.9rem);
+    color:var(--soft);
+    margin-top:16px;
+    transform:rotate(-1deg);
+  }
+  .sub b{color:var(--accent)}
+
+  .paws{display:flex;justify-content:center;gap:26px;margin-top:26px}
+  .paws svg{width:26px;height:26px;opacity:.55}
+  .paws svg:nth-child(2){transform:rotate(18deg) translateY(6px)}
+  .paws svg:nth-child(3){transform:rotate(-14deg)}
+  .paws svg:nth-child(4){transform:rotate(10deg) translateY(6px)}
+
+  /* ---------- polaroids ---------- */
+  .cats{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:44px;
+    margin-bottom:80px;
+  }
+  .polaroid{
+    background:var(--card);
+    padding:16px 16px 20px;
+    width:min(340px,90vw);
+    box-shadow:0 3px 8px rgba(63,52,40,.14), 0 14px 30px rgba(63,52,40,.10);
+    border:1px solid #efe3cd;
+    position:relative;
+    transition:transform .35s ease;
+  }
+  .polaroid:nth-child(1){transform:rotate(-2.4deg)}
+  .polaroid:nth-child(2){transform:rotate(1.8deg) translateY(14px)}
+  .polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
+  .tape{
+    position:absolute;top:-14px;left:50%;
+    width:110px;height:30px;
+    background:rgba(214,182,120,.45);
+    transform:translateX(-50%) rotate(-3deg);
+    border-left:1px dashed rgba(160,130,80,.4);
+    border-right:1px dashed rgba(160,130,80,.4);
+  }
+  .polaroid:nth-child(2) .tape{transform:translateX(-50%) rotate(4deg)}
+  .frame{
+    background:#f6ead3;
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .frame svg{display:block;width:100%;height:auto}
+  .cap{
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size:1.7rem;
+    font-weight:700;
+    margin-top:12px;
+  }
+  .cap small{
+    display:block;
+    font-size:1.15rem;
+    font-weight:500;
+    color:var(--soft);
+  }
+
+  /* ---------- reasons list ---------- */
+  .reasons{
+    background:var(--card);
+    border:1px solid #efe3cd;
+    border-radius:6px;
+    box-shadow:0 3px 8px rgba(63,52,40,.10);
+    padding:38px 34px;
+    margin-bottom:80px;
+    transform:rotate(-.5deg);
+    position:relative;
+  }
+  .reasons h2{
+    font-size:1.6rem;font-weight:800;margin-bottom:20px;
+  }
+  .reasons h2 span{font-family:'Aref Ruqaa',serif;color:var(--accent);font-weight:400;font-size:1.2rem;margin-left:10px}
+  .reasons ol{list-style:none;counter-reset:r}
+  .reasons li{
+    counter-increment:r;
+    padding:10px 0 10px 46px;
+    position:relative;
+    font-size:1.08rem;
+    line-height:1.55;
+    border-bottom:1px dashed #e4d5b8;
+  }
+  .reasons li:last-child{border-bottom:none}
+  .reasons li::before{
+    content:counter(r);
+    position:absolute;left:0;top:9px;
+    width:30px;height:30px;
+    border:2px solid var(--accent);
+    border-radius:50% 46% 52% 48%;
+    color:var(--accent);
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.95rem;
+    transform:rotate(-4deg);
+  }
+  .reasons li:nth-child(even)::before{transform:rotate(5deg);border-radius:47% 53% 45% 55%}
+
+  /* ---------- certificate ---------- */
+  .cert{
+    text-align:center;
+    background:var(--card);
+    border:3px double var(--accent);
+    outline:1px solid #efe3cd;
+    outline-offset:8px;
+    padding:46px 30px 40px;
+    margin:0 8px 70px;
+    transform:rotate(.6deg);
+    position:relative;
+  }
+  .cert .medal{width:64px;height:64px;margin-bottom:8px}
+  .cert h2{
+    font-size:clamp(1.6rem,5vw,2.3rem);
+    font-weight:900;
+    margin-bottom:6px;
+  }
+  .cert .ar{
+    font-family:'Aref Ruqaa',serif;
+    font-size:1.6rem;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .cert p{color:var(--soft);font-size:1.05rem;max-width:480px;margin:0 auto;line-height:1.6}
+  .cert .name{
+    font-family:'Caveat',cursive;
+    font-size:3rem;
+    color:var(--accent);
+    margin:14px 0 4px;
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .cert .stamp{
+    position:absolute;right:18px;bottom:16px;
+    font-family:'Caveat',cursive;
+    color:var(--leaf);
+    border:2px solid var(--leaf);
+    border-radius:50% 45% 55% 48%;
+    padding:8px 14px;
+    transform:rotate(-12deg);
+    font-size:1.05rem;
+    opacity:.85;
+  }
+  @media (max-width:560px){ .cert .stamp{position:static;display:inline-block;margin-top:18px} }
+
+  footer{
+    text-align:center;
+    font-family:'Caveat',cursive;
+    font-size:1.5rem;
+    color:var(--soft);
+  }
+  footer .heart{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="bism">إلى صديقتي طيف</div>
+    <h1>The <span class="hl">Best&nbsp;Cats</span><br>in the Whole World</h1>
+    <p class="sub">and they both live at <b>Taif's</b> house. this is simply a scientific fact.</p>
+    <div class="paws">
+      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
+      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
+      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
+      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
+    </div>
+  </header>
+
+  <section class="cats">
+
+    <!-- cat 1 : the sleepy loaf -->
+    <div class="polaroid">
+      <div class="tape"></div>
+      <div class="frame">
+        <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="228" rx="112" ry="14" fill="#e8d9ba"/>
+          <!-- loaf body -->
+          <path d="M55 210 C48 160 70 118 118 106 C130 84 146 76 160 76 C174 76 190 84 202 106 C250 118 272 160 265 210 Z"
+                fill="#e8a35c" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- ears -->
+          <path d="M118 106 L110 70 L142 88" fill="#e8a35c" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M202 106 L210 70 L178 88" fill="#e8a35c" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M116 92 L113 78 L126 86 Z" fill="#f5cba0"/>
+          <path d="M204 92 L207 78 L194 86 Z" fill="#f5cba0"/>
+          <!-- stripes -->
+          <path d="M84 150 q14 -6 26 -2 M76 176 q16 -7 30 -3 M236 150 q-14 -6 -26 -2 M244 176 q-16 -7 -30 -3 M150 82 q10 -5 20 0"
+                fill="none" stroke="#c97f3c" stroke-width="5" stroke-linecap="round"/>
+          <!-- happy closed eyes -->
+          <path d="M126 138 q10 10 20 0" fill="none" stroke="#3f3428" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M174 138 q10 10 20 0" fill="none" stroke="#3f3428" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- blush -->
+          <ellipse cx="120" cy="158" rx="9" ry="5" fill="#f0977a" opacity=".55"/>
+          <ellipse cx="200" cy="158" rx="9" ry="5" fill="#f0977a" opacity=".55"/>
+          <!-- nose + mouth -->
+          <path d="M155 152 h10 l-5 7 Z" fill="#b5583a"/>
+          <path d="M160 159 q0 8 -8 9 M160 159 q0 8 8 9" fill="none" stroke="#3f3428" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- whiskers -->
+          <path d="M104 150 q-20 -4 -34 -10 M104 160 q-20 2 -36 0 M216 150 q20 -4 34 -10 M216 160 q20 2 36 0"
+                fill="none" stroke="#3f3428" stroke-width="3" stroke-linecap="round"/>
+          <!-- tucked paws -->
+          <path d="M122 210 q6 -12 20 -10 q4 6 2 10 M176 210 q-2 -8 4 -11 q12 -1 16 11"
+                fill="none" stroke="#3f3428" stroke-width="4" stroke-linecap="round"/>
+          <!-- tail wrapped around -->
+          <path d="M265 200 q26 4 24 -20 q-2 -18 -22 -16" fill="none" stroke="#3f3428" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M265 200 q26 4 24 -20 q-2 -18 -22 -16" fill="none" stroke="#e8a35c" stroke-width="12" stroke-linecap="round" opacity="0"/>
+          <!-- zzz -->
+          <text x="242" y="70" font-family="Caveat, cursive" font-size="30" fill="#8a7a66" transform="rotate(8 242 70)">z z z</text>
+        </svg>
+      </div>
+      <p class="cap">The Sleepy One
+        <small>professional napper · 22 hours a day · zero regrets</small>
+      </p>
+    </div>
+
+    <!-- cat 2 : the boss -->
+    <div class="polaroid">
+      <div class="tape"></div>
+      <div class="frame">
+        <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="232" rx="100" ry="13" fill="#e8d9ba"/>
+          <!-- tail up -->
+          <path d="M232 226 q34 -10 28 -52 q-4 -26 -26 -30" fill="none" stroke="#3f3428" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M232 224 q30 -10 25 -48 q-4 -22 -22 -26" fill="none" stroke="#9a9aa8" stroke-width="13" stroke-linecap="round"/>
+          <!-- sitting body -->
+          <path d="M100 230 C96 182 116 150 160 146 C204 150 224 182 220 230 Z"
+                fill="#b9bac6" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- chest patch -->
+          <path d="M138 230 C138 196 148 176 160 172 C172 176 182 196 182 230 Z" fill="#fffdf7" stroke="#3f3428" stroke-width="3.5"/>
+          <!-- head (tilted) -->
+          <g transform="rotate(-7 160 105)">
+            <path d="M112 118 C108 88 130 66 160 66 C190 66 212 88 208 118 C212 142 190 158 160 158 C130 158 108 142 112 118 Z"
+                  fill="#b9bac6" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M124 82 L116 48 L148 66" fill="#b9bac6" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M196 82 L204 48 L172 66" fill="#b9bac6" stroke="#3f3428" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M124 72 L120 56 L134 64 Z" fill="#e7bfc9"/>
+            <path d="M196 72 L200 56 L186 64 Z" fill="#e7bfc9"/>
+            <!-- big round eyes -->
+            <circle cx="138" cy="112" r="11" fill="#3f3428"/>
+            <circle cx="182" cy="112" r="11" fill="#3f3428"/>
+            <circle cx="141.5" cy="108" r="3.6" fill="#fffdf7"/>
+            <circle cx="185.5" cy="108" r="3.6" fill="#fffdf7"/>
+            <!-- nose + smug mouth -->
+            <path d="M155 128 h10 l-5 7 Z" fill="#b5583a"/>
+            <path d="M160 135 q-2 8 -12 7 M160 135 q2 8 12 7" fill="none" stroke="#3f3428" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- whiskers -->
+            <path d="M116 122 q-18 -6 -30 -12 M116 132 q-18 0 -32 -3 M204 122 q18 -6 30 -12 M204 132 q18 0 32 -3"
+                  fill="none" stroke="#3f3428" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- front paws -->
+          <path d="M138 230 v-16 M182 230 v-16" stroke="#3f3428" stroke-width="4" stroke-linecap="round"/>
+          <path d="M130 230 q8 -8 18 0 M172 230 q8 -8 18 0" fill="none" stroke="#3f3428" stroke-width="4" stroke-linecap="round"/>
+          <!-- little crown -->
+          <path d="M143 46 l6 -16 8 10 8 -14 8 14 8 -10 6 16 Z" transform="rotate(-7 165 40)"
+                fill="#f3c98b" stroke="#3f3428" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- sparkles -->
+          <path d="M70 90 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#f3c98b"/>
+          <path d="M256 130 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#f3c98b"/>
+        </svg>
+      </div>
+      <p class="cap">The Boss
+        <small>owns the house · owns Taif · accepts treats as tax</small>
+      </p>
+    </div>
+  </section>
+
+  <section class="reasons">
+    <h2>Official reasons why they are the best <span>أسباب رسمية</span></h2>
+    <ol>
+      <li>They chose <b>Taif</b> as their human, which proves they have excellent taste.</li>
+      <li>One of them can hear a treat bag opening from three rooms away. Verified.</li>
+      <li>Their purring has been known to fix bad days in under five minutes.</li>
+      <li>They ignore everyone equally — true royalty does not do favoritism.</li>
+      <li>Two cats means double the fur on every black outfit Taif owns. A small price for greatness.</li>
+    </ol>
+  </section>
+
+  <section class="cert">
+    <svg class="medal" viewBox="0 0 64 64">
+      <circle cx="32" cy="28" r="18" fill="#f3c98b" stroke="#c96f4a" stroke-width="3"/>
+      <path d="M32 18 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1 Z" fill="#c96f4a"/>
+      <path d="M24 44 l-6 14 8 -4 4 8 5 -14 M40 44 l6 14 -8 -4 -4 8 -5 -14" fill="#c96f4a"/>
+    </svg>
+    <h2>Certificate of Best Cat Mom</h2>
+    <div class="ar">شهادة أفضل أم قطط في العالم</div>
+    <p>This certificate is proudly awarded to</p>
+    <div class="name">Taif</div>
+    <p>for outstanding services in head scratches, emergency treat delivery,
+       and pretending not to see them knock things off the table.</p>
+    <div class="stamp">100% official ✓</div>
+  </section>
+
+  <footer>
+    made with <span class="heart">♥</span> from your friend
+  </footer>
+
+</div>
+</body>
+</html>
