@@ -3,400 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فرح · أفضل مصممة منتجات</title>
-<meta name="description" content="صفحة صغيرة لفرح، أفضل مصممة منتجات، لأن تصاميمها تستحق أن يُحتفى بها.">
-<meta property="og:title" content="فرح · أفضل مصممة منتجات">
-<meta property="og:description" content="لأن كل تفصيلة تصممينها تصنع فرقًا.">
-<meta name="theme-color" content="#7c5cff">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c5cff'/><path d='M10 7l14 8-6.2 1.7L14.6 23z' fill='white'/></svg>">
+<title>فرح · أفضل مصممة منتجات حرفية</title>
+<meta name="description" content="مشغل فرح: صفحة تقدير لأفضل مصممة منتجات حرفية، لأن ما تصنعه يداها لا يتكرر.">
+<meta property="og:title" content="فرح · أفضل مصممة منتجات حرفية">
+<meta property="og:description" content="ما تصنعه يداكِ… لا يتكرر.">
+<meta name="theme-color" content="#1c1712">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231c1712'/><circle cx='16' cy='16' r='11.5' fill='none' stroke='%23c9a66b' stroke-width='1'/><path d='M16 9l3 7-3 7-3-7z' fill='%23c9a66b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
-    --canvas:#f4f3f0;
-    --dot:#d6d2ca;
-    --ink:#1f1d2b;
-    --muted:#6b6878;
-    --sel:#7c5cff;
-    --sel-dark:#5a3fe0;
-    --sel-soft:#ece7ff;
-    --coral:#ff6b5b;
-    --card:#ffffff;
-    --line:#e6e3dc;
-    --y:#ffe28a; --p:#ffc9d5; --m:#c3f0da; --b:#d2e2ff; --o:#ffd6b3; --l:#e3dbff;
+    --cream:#f5efe4;
+    --paper:#fbf7f0;
+    --espresso:#1c1712;
+    --espresso-2:#2a221b;
+    --ink:#2b231c;
+    --muted:#7a6b5b;
+    --gold:#b8925a;
+    --gold-hi:#e2c48f;
+    --gold-soft:rgba(184,146,90,.35);
+    --wax:#8e2f1f;
+    --line:#e4d8c4;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    background:var(--canvas);
-    background-image:radial-gradient(var(--dot) 1px, transparent 1.3px);
-    background-size:22px 22px;
+    background:var(--cream);
     color:var(--ink);
-    font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;
-    line-height:1.7;
+    font-family:'Amiri','Times New Roman',serif;
+    font-size:1.12rem;
+    line-height:1.9;
     overflow-x:hidden;
   }
-  .wrap{max-width:960px;margin:0 auto;padding:40px 16px 56px}
-  section{margin-bottom:96px}
-  .tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:.85rem;font-weight:500;
-    color:var(--sel);background:var(--sel-soft);
-    padding:3px 12px;border-radius:999px;margin-bottom:12px;
+  /* fine paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .tag::before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
-  h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;line-height:1.3;margin-bottom:6px}
-  .h-sub{color:var(--muted);margin-bottom:28px}
-  .center{text-align:center}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  .latin{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.18em;text-transform:uppercase;direction:ltr;unicode-bidi:isolate}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold)}
+  .ornament::before,.ornament::after{content:"";height:1px;width:min(90px,18vw);background:linear-gradient(90deg,transparent,currentColor)}
+  .ornament::after{transform:scaleX(-1)}
+  .ornament i{width:8px;height:8px;border:1px solid currentColor;transform:rotate(45deg)}
+
+  section{padding:110px 0}
+  .eyebrow{display:block;text-align:center;color:var(--gold);font-size:.85rem;margin-bottom:10px}
+  h2{
+    text-align:center;font-weight:700;
+    font-size:clamp(2rem,5.5vw,3rem);line-height:1.35;margin-bottom:14px;
+  }
+  .lede{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 56px}
+
+  /* ---------- reveal ---------- */
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;text-align:center;padding:36px 0 8px;overflow-x:clip}
-  .sel-wrap{display:inline-block;max-width:100%;text-align:start}
-  .frame-name{font-size:.8rem;color:var(--sel);font-weight:500;margin-bottom:6px}
-  .sel{
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, rgba(184,146,90,.16), transparent 70%),
+      var(--espresso);
+    color:#f3eadb;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:72px 16px;
+  }
+  .hero .frame{
+    position:absolute;inset:18px;border:1px solid var(--gold-soft);pointer-events:none;
+  }
+  .hero .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,146,90,.15)}
+  .corner{position:absolute;width:26px;height:26px;border-color:var(--gold);border-style:solid;border-width:0}
+  .c1{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+  .c2{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+  .c3{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+  .c4{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+  .hero .house{color:var(--gold-hi);font-size:.8rem;margin-bottom:6px}
+  .hero .house-ar{color:#cdbfa8;font-size:1rem;margin-bottom:26px}
+  .hero h1{font-weight:400}
+  .hero .name{
+    display:block;font-family:'Aref Ruqaa',serif;
+    font-size:clamp(6rem,24vw,12rem);line-height:1.05;padding-bottom:.32em;
+    background:linear-gradient(175deg,#f7e3b8 10%,#c9a66b 45%,#8f6a3a 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .title{
+    display:block;margin-top:-.6rem;
+    font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(1.5rem,5vw,2.6rem);color:#f3eadb;
+  }
+  .hero .ornament{margin:26px 0 22px}
+  .hero .tagline{color:#cdbfa8;font-size:clamp(1.1rem,3vw,1.35rem);font-style:italic}
+  .scroll{
+    position:absolute;bottom:42px;left:50%;transform:translateX(-50%);
+    color:var(--gold);font-size:.7rem;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll::after{content:"";width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .hero > *:not(.frame):not(.scroll){animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+  /* ---------- hallmarks ---------- */
+  .marks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  @media (max-width:820px){.marks{grid-template-columns:repeat(2,1fr)}}
+  .mark{text-align:center}
+  .stamp{
+    width:min(170px,38vw);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;
+    display:grid;place-items:center;position:relative;
+    border:1px solid var(--gold);
+    background:radial-gradient(circle at 35% 30%,#fffaf1,var(--paper) 60%,#efe4d0);
+    box-shadow:0 1px 0 #fff inset,0 18px 40px -18px rgba(43,35,28,.35);
+  }
+  .stamp::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed var(--gold-soft)}
+  .stamp b{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(1.6rem,5vw,2.1rem);color:var(--espresso)}
+  .stamp small{position:absolute;bottom:22%;font-size:.6rem;color:var(--gold)}
+  .mark p{color:var(--muted);font-size:1.02rem;max-width:220px;margin:0 auto;line-height:1.8}
+
+  /* ---------- tags ---------- */
+  .materials{background:var(--paper);border-block:1px solid var(--line)}
+  .tags{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding-top:40px}
+  @media (max-width:900px){.tags{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.tags{grid-template-columns:1fr;max-width:300px;margin:0 auto}}
+  .tag{
     position:relative;
-    border:1.5px solid var(--sel);
-    background:rgba(255,255,255,.6);
-    padding:22px clamp(18px,6vw,64px) 34px;
-    text-align:center;
+    background:linear-gradient(160deg,#efe2c9,#e4d2b2);
+    padding:58px 22px 28px;text-align:center;
+    clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);
+    filter:drop-shadow(0 14px 18px rgba(43,35,28,.14));
+    transform:rotate(var(--r));transform-origin:50% -30px;
+    transition:transform .6s cubic-bezier(.3,1.6,.5,1);
   }
-  .handle{position:absolute;width:10px;height:10px;background:#fff;border:1.5px solid var(--sel)}
-  .tl{top:-6px;left:-6px}.tr{top:-6px;right:-6px}.bl{bottom:-6px;left:-6px}.br{bottom:-6px;right:-6px}
-  .dims{
-    position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
-    background:var(--sel);color:#fff;font-size:.75rem;
-    padding:1px 10px;border-radius:4px;direction:ltr;white-space:nowrap;
+  .tag:hover{transform:rotate(calc(var(--r) * -1))}
+  .tag::before{
+    content:"";position:absolute;top:18px;left:50%;width:14px;height:14px;margin-left:-7px;
+    border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px #c8ad80 inset;
   }
-  .eyebrow{font-weight:500;color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem)}
-  h1{font-weight:700;line-height:1.2}
-  h1 .name{
-    display:block;
-    font-family:'Aref Ruqaa',serif;
-    font-size:clamp(5rem,20vw,9.5rem);
-    line-height:1.1;
-    padding-bottom:.38em;
+  .tag .string{
+    position:absolute;top:-40px;left:50%;width:1px;height:66px;
+    background:linear-gradient(#a3825a,#7d6343);z-index:-1;
   }
-  h1 .title{display:block;font-size:clamp(1.45rem,5vw,2.6rem)}
-  h1 mark{
-    color:inherit;padding:0 6px;
-    background:linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%);
-  }
-  .lead{max-width:580px;margin:40px auto 0;font-size:clamp(1.05rem,2.6vw,1.2rem);color:var(--muted)}
+  .tags-row{position:relative}
+  .tag h3{font-size:.8rem;color:var(--muted);font-weight:400;margin-bottom:2px}
+  .tag .mat{display:block;font-family:'Aref Ruqaa',serif;font-size:2rem;color:var(--espresso);line-height:1.4}
+  .tag .rule{display:block;height:1px;background:rgba(43,35,28,.2);margin:12px 18px 14px}
+  .tag p{font-size:1.02rem;line-height:1.8}
+  .tag .no{display:block;margin-top:14px;font-size:.7rem;color:var(--gold)}
 
-  .cursor{
-    position:absolute;top:58%;left:6%;
-    display:flex;align-items:flex-start;direction:ltr;
-    pointer-events:none;
-    animation:roam 10s ease-in-out infinite;
+  /* ---------- letter ---------- */
+  .letter{
+    position:relative;max-width:760px;margin:0 auto;
+    background:var(--paper);
+    padding:clamp(48px,8vw,80px) clamp(24px,7vw,76px) clamp(56px,8vw,80px);
+    box-shadow:0 1px 0 #fff inset,0 40px 80px -40px rgba(43,35,28,.45),0 2px 6px rgba(43,35,28,.06);
+    border:1px solid var(--line);
   }
-  .cursor svg{width:22px;height:22px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
-  .cursor span{
-    background:var(--coral);color:#fff;font-size:.8rem;font-weight:500;
-    padding:1px 10px;border-radius:4px 999px 999px 999px;
-    margin-top:16px;white-space:nowrap;
-  }
-  @keyframes roam{
-    0%,100%{transform:translate(0,0)}
-    25%{transform:translate(min(44vw,360px),-170px)}
-    50%{transform:translate(min(62vw,580px),-60px)}
-    75%{transform:translate(min(22vw,200px),30px)}
-  }
-
-  /* ---------- panels ---------- */
-  .inspect{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
-  @media (max-width:740px){.inspect{grid-template-columns:1fr}}
-  .panel{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 1px 2px rgba(31,29,43,.05),0 10px 28px rgba(31,29,43,.07);
-    overflow:hidden;
-  }
-  .panel-head{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-    padding:12px 18px;border-bottom:1px solid var(--line);
-    font-size:.85rem;color:var(--muted);
-  }
-  .panel-head b{color:var(--ink);font-weight:600;font-size:.95rem}
-  .props{padding:6px 18px 12px}
-  .prop{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;
-    padding:12px 0;border-bottom:1px dashed var(--line);align-items:center;
-  }
-  .prop:last-child{border-bottom:0}
-  .prop .lbl{font-weight:500}
-  .prop .val{direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--sel);font-variant-numeric:tabular-nums}
-  .bar{grid-column:1 / -1;height:8px;border-radius:99px;background:#efedf6;overflow:hidden}
-  .bar i{
-    display:block;height:100%;width:100%;border-radius:inherit;
-    background:linear-gradient(270deg,var(--sel),#a891ff);
-    transform-origin:right center;
-  }
-  .js .panel .bar i{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-  .js .panel.in .bar i{transform:none}
-  .js .panel.in .prop:nth-child(2) .bar i{transition-delay:.12s}
-  .js .panel.in .prop:nth-child(3) .bar i{transition-delay:.24s}
-  .js .panel.in .prop:nth-child(4) .bar i{transition-delay:.36s}
-  .js .panel.in .prop:nth-child(5) .bar i{transition-delay:.48s}
-  .prop.inf .val{color:var(--coral);font-size:1.3rem;line-height:1}
-  .prop.inf .bar i{
-    background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,#ff9388 10px 20px);
-    background-size:28px 28px;
-    animation:stripes .9s linear infinite;
-  }
-  @keyframes stripes{to{background-position:28px 0}}
-
-  .swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px 18px}
-  .sw{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-  .sw .chip{height:70px;background:var(--c)}
-  .sw .meta{padding:8px 10px 10px;font-size:.85rem;line-height:1.5}
-  .sw .meta b{display:block;font-weight:600;font-size:.95rem}
-  .sw .meta small{color:var(--muted);font-size:.8rem}
-
-  /* ---------- sticky notes ---------- */
-  .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
-  .note{
-    background:var(--bg);
-    padding:20px 20px 24px;min-height:170px;
-    box-shadow:0 2px 3px rgba(0,0,0,.06),0 12px 22px rgba(31,29,43,.09);
-    transform:rotate(var(--r));
-    transition:transform .25s ease,box-shadow .25s ease;
-    font-size:1.08rem;font-weight:500;line-height:1.8;
-    border-radius:2px 2px 18px 2px;
-  }
-  .note:hover{transform:rotate(0) translateY(-5px);box-shadow:0 4px 6px rgba(0,0,0,.06),0 18px 30px rgba(31,29,43,.12)}
-  .note .n{display:block;font-family:'Aref Ruqaa',serif;font-size:1.7rem;opacity:.45;line-height:1;margin-bottom:10px}
-
-  /* ---------- comment ---------- */
-  .thread{display:flex;gap:14px;align-items:flex-start;max-width:740px;margin:0 auto}
-  .pin{
-    flex:none;width:46px;height:46px;
-    border-radius:50% 50% 4px 50%;
-    background:var(--sel);color:#fff;
-    display:grid;place-items:center;font-weight:600;font-size:1.1rem;
-    box-shadow:0 4px 12px rgba(124,92,255,.35);
-  }
-  .comment{
-    flex:1;min-width:0;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:20px clamp(18px,4vw,28px) 24px;
-    box-shadow:0 1px 2px rgba(31,29,43,.05),0 10px 28px rgba(31,29,43,.07);
-  }
-  .c-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
-  .c-head .who{font-weight:600}
-  .c-head .when{font-size:.8rem;color:var(--muted)}
-  .comment p{font-size:clamp(1.08rem,2.8vw,1.25rem);line-height:1.95}
-  .comment p + p{margin-top:14px}
-  .comment .last{font-weight:600;color:var(--sel)}
-  .approved{
-    display:inline-flex;align-items:center;gap:6px;margin-top:18px;
-    font-size:.85rem;font-weight:600;color:#1d8a5f;background:#dff6ea;
-    padding:4px 12px;border-radius:999px;
+  .letter::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
+  .letter .to{font-size:1.25rem;margin-bottom:22px;color:var(--muted)}
+  .letter .to b{font-family:'Aref Ruqaa',serif;color:var(--espresso);font-size:1.7rem;font-weight:700}
+  .letter p{font-size:clamp(1.15rem,2.8vw,1.35rem);line-height:2.05}
+  .letter p + p{margin-top:18px}
+  .letter .end{color:var(--wax);font-weight:700}
+  .letter .sign{margin-top:34px;text-align:left;font-family:'Aref Ruqaa',serif;font-size:2rem;color:var(--espresso)}
+  .letter .sign small{display:block;font-family:'Amiri',serif;font-size:.85rem;color:var(--muted)}
+  .wax-mini{
+    position:absolute;top:-26px;left:50%;margin-left:-26px;width:52px;height:52px;
+    border-radius:48% 52% 50% 50% / 52% 47% 53% 48%;
+    background:radial-gradient(circle at 35% 30%,#c0533c,var(--wax) 60%,#5e1d12);
+    box-shadow:0 6px 14px rgba(94,29,18,.4);
+    display:grid;place-items:center;
+    font-family:'Aref Ruqaa',serif;color:#f0c9a8;font-size:1.4rem;
+    text-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,220,190,.25);
   }
 
-  /* ---------- versions ---------- */
-  .versions{max-width:740px;margin:0 auto;position:relative;padding-inline-start:34px}
-  .versions::before{content:"";position:absolute;inset-inline-start:10px;top:10px;bottom:30px;width:2px;background:#d6d2ca}
-  .ver{position:relative;padding-bottom:28px}
-  .ver::before{
-    content:"";position:absolute;inset-inline-start:-31px;top:7px;
-    width:12px;height:12px;border-radius:50%;
-    background:#fff;border:2px solid var(--sel);
+  /* ---------- process ---------- */
+  .steps{max-width:820px;margin:0 auto;position:relative}
+  .steps::before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1px;background:linear-gradient(transparent,var(--gold) 10%,var(--gold) 90%,transparent)}
+  .step{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-bottom:40px}
+  .step .num{
+    grid-column:2;width:44px;height:44px;margin:0 auto;border-radius:50%;
+    background:var(--cream);border:1px solid var(--gold);
+    display:grid;place-items:center;color:var(--gold);font-weight:700;position:relative;z-index:1;
   }
-  .ver .v{
-    display:inline-block;direction:ltr;unicode-bidi:isolate;
-    font-size:.8rem;font-weight:600;color:var(--sel);background:var(--sel-soft);
-    padding:0 8px;border-radius:6px;
+  .step .txt{grid-column:1;grid-row:1;text-align:left;padding-left:8px}
+  .step:nth-child(even) .txt{grid-column:3;text-align:right;padding-right:8px;padding-left:0}
+  .step h3{font-size:1.45rem;font-weight:700;line-height:1.5}
+  .step p{color:var(--muted)}
+  .step.next .num{background:var(--espresso);border-color:var(--gold);color:var(--gold-hi);box-shadow:0 0 0 6px rgba(184,146,90,.15)}
+  .step.next h3{color:var(--gold)}
+  @media (max-width:640px){
+    .steps::before{right:21px}
+    .step{grid-template-columns:44px 1fr;gap:16px}
+    .step .num{grid-column:1;grid-row:1}
+    .step .txt,.step:nth-child(even) .txt{grid-column:2;grid-row:1;text-align:right;padding:0}
   }
-  .ver h3{font-size:1.15rem;font-weight:600;margin:6px 0 2px}
-  .ver p{color:var(--muted)}
-  .ver.next::before{background:var(--coral);border-color:var(--coral);animation:pulse 2s ease-out infinite}
-  .ver.next .v{background:#ffe3df;color:var(--coral)}
-  .ver.next h3{color:var(--coral)}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,91,.45)}100%{box-shadow:0 0 0 12px rgba(255,107,91,0)}}
 
   /* ---------- finale ---------- */
   .finale{
-    text-align:center;background:var(--ink);color:#fff;
-    border-radius:24px;padding:56px 20px 48px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(184,146,90,.14), transparent 70%),
+      var(--espresso);
+    color:#f3eadb;text-align:center;
   }
-  .finale .tag{background:rgba(255,255,255,.1);color:#cbbfff}
-  .finale h2{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:10px}
-  .finale p{color:#c9c6d6;max-width:520px;margin:0 auto 30px;font-size:1.1rem}
-  .ship{
-    font:inherit;font-weight:600;font-size:1.1rem;
-    background:var(--sel);color:#fff;border:0;border-radius:12px;
-    padding:14px 30px;cursor:pointer;
-    box-shadow:0 6px 0 var(--sel-dark);
-    transition:transform .1s ease,box-shadow .1s ease;
+  .finale h2{color:#f3eadb}
+  .finale .lede{color:#b9ab95}
+  .seal-btn{
+    position:relative;width:150px;height:150px;border:0;cursor:pointer;
+    border-radius:48% 52% 50% 50% / 52% 47% 53% 48%;
+    background:radial-gradient(circle at 35% 30%,#c4573f,var(--wax) 58%,#541a10);
+    box-shadow:0 22px 40px -10px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2) inset;
+    font-family:'Aref Ruqaa',serif;color:#f2cfae;font-size:3.6rem;
+    text-shadow:0 -2px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,220,190,.25);
+    transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .6s ease;
   }
-  .ship:hover{background:#8a6dff}
-  .ship:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sel-dark)}
-  .ship:focus-visible{outline:3px solid #fff;outline-offset:4px}
-  .shipped{margin-top:20px;min-height:1.8em;color:var(--y);font-weight:500;font-size:1.1rem}
-  .bit{position:fixed;pointer-events:none;z-index:50}
+  .seal-btn::before{content:"";position:absolute;inset:16px;border-radius:50%;border:2px solid rgba(0,0,0,.18);box-shadow:0 1px 0 rgba(255,210,180,.15)}
+  .seal-btn:hover{transform:scale(1.05) rotate(-4deg)}
+  .seal-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:8px}
+  .seal-hint{display:block;margin-top:22px;color:var(--gold);font-size:1rem}
+  .opened .seal-btn{transform:scale(.4) rotate(40deg);opacity:0;pointer-events:none}
+  .opened .seal-hint{opacity:0}
+  .seal-zone{height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:height .8s ease}
+  .opened .seal-zone{height:0;overflow:hidden}
 
-  footer{text-align:center;color:var(--muted);font-size:.95rem}
-  footer b{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:var(--sel);font-weight:700}
+  .cert{
+    max-width:640px;margin:0 auto;
+    background:linear-gradient(160deg,#fbf6ec,#efe3cd);color:var(--ink);
+    padding:56px clamp(22px,6vw,56px) 48px;position:relative;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .cert::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold)}
+  .cert::after{content:"";position:absolute;inset:15px;border:1px solid var(--gold-soft)}
+  .js .cert{opacity:0;transform:translateY(30px) scale(.97);max-height:0;padding-block:0;overflow:hidden;transition:opacity 1s ease .3s,transform 1s cubic-bezier(.2,.7,.2,1) .3s}
+  .js .opened .cert{opacity:1;transform:none;max-height:none;padding-block:56px 48px;overflow:visible}
+  .cert .latin{display:block;color:var(--gold);font-size:.75rem;margin-bottom:6px}
+  .cert .kind{font-size:1.05rem;color:var(--muted)}
+  .cert .who{display:block;font-family:'Aref Ruqaa',serif;font-size:clamp(3.4rem,12vw,5rem);line-height:1.25;color:var(--espresso);padding-bottom:.2em}
+  .cert .award{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700;color:var(--wax);line-height:1.5}
+  .cert .ornament{margin:22px 0}
+  .cert p{font-size:1.08rem;color:var(--muted);max-width:440px;margin:0 auto}
+  .cert .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;font-size:.9rem;color:var(--muted)}
+  .cert .foot b{display:block;font-family:'Aref Ruqaa',serif;font-size:1.5rem;color:var(--espresso);font-weight:700}
+  .dust{position:fixed;pointer-events:none;z-index:60;border-radius:50%}
+
+  footer{background:var(--espresso);color:#8f826f;text-align:center;padding:0 16px 56px;font-size:.95rem}
+  footer .ornament{margin-bottom:18px}
+  footer b{color:var(--gold-hi);font-weight:400;font-family:'Aref Ruqaa',serif;font-size:1.3rem}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- hero -->
-  <header class="hero">
-    <div class="sel-wrap">
-      <div class="frame-name">الإطار ١ / فرح</div>
-      <div class="sel">
-        <span class="handle tl"></span><span class="handle tr"></span>
-        <span class="handle bl"></span><span class="handle br"></span>
-        <p class="eyebrow">مصممة منتجات</p>
-        <h1>
-          <span class="name">فرح</span>
-          <span class="title"><mark>أفضل</mark> مصممة منتجات</span>
-        </h1>
-        <span class="dims">∞ × ∞</span>
+<!-- hero -->
+<header class="hero">
+  <div class="frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div>
+  <div>
+    <div class="house latin">Atelier Farah</div>
+    <div class="house-ar">مشغل فرح · صُنع باليد</div>
+    <h1>
+      <span class="name">فرح</span>
+      <span class="title">أفضل مصممة منتجات حرفية</span>
+    </h1>
+    <div class="ornament"><i></i></div>
+    <p class="tagline">كل قطعة تصنعها… توقيعٌ لا يتكرر.</p>
+  </div>
+  <a class="scroll latin" href="#craft">Scroll</a>
+</header>
+
+<!-- hallmarks -->
+<section id="craft">
+  <div class="wrap">
+    <span class="eyebrow latin rv">The Hallmarks</span>
+    <h2 class="rv">أختام الصنعة</h2>
+    <p class="lede rv">لكل حِرفي أصيل علامات لا تُزوَّر… وهذه علامات فرح.</p>
+    <div class="marks">
+      <div class="mark rv"><div class="stamp"><b>الإتقان</b><small class="latin">Mastery</small></div><p>لا تُسلّم قطعة حتى تكون كاملة في عينها، قبل أعين الناس.</p></div>
+      <div class="mark rv"><div class="stamp"><b>الذوق</b><small class="latin">Taste</small></div><p>تعرف متى تضيف لمسة… ومتى يكون الجمال في التوقف.</p></div>
+      <div class="mark rv"><div class="stamp"><b>الصبر</b><small class="latin">Patience</small></div><p>ساعات طويلة لا يراها أحد، تظهر كلها في قطعة واحدة.</p></div>
+      <div class="mark rv"><div class="stamp"><b>الأصالة</b><small class="latin">Origin</small></div><p>لا تقلّد أحدًا. ما تصنعه يُعرف أنه لها من النظرة الأولى.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- materials -->
+<section class="materials">
+  <div class="wrap">
+    <span class="eyebrow latin rv">The Materials</span>
+    <h2 class="rv">ممّا تُصنع قطعها</h2>
+    <p class="lede rv">قرأنا البطاقات المعلّقة على أعمالها… فوجدنا خامات لا تُباع في أي مكان.</p>
+    <div class="tags">
+      <div class="tags-row rv"><div class="tag" style="--r:-3deg"><span class="string"></span><h3>الخامة</h3><span class="mat">الوقت</span><span class="rule"></span><p>كل قطعة تأخذ ما تستحقه من الوقت، لا أقل.</p><span class="no latin">No. 01</span></div></div>
+      <div class="tags-row rv"><div class="tag" style="--r:2.5deg"><span class="string"></span><h3>الخامة</h3><span class="mat">اليد</span><span class="rule"></span><p>ما تصنعه اليد يحمل شيئًا من روح صاحبه.</p><span class="no latin">No. 02</span></div></div>
+      <div class="tags-row rv"><div class="tag" style="--r:-2deg"><span class="string"></span><h3>الخامة</h3><span class="mat">التفاصيل</span><span class="rule"></span><p>غرزة، حافة، لون… لا شيء صغير عندها.</p><span class="no latin">No. 03</span></div></div>
+      <div class="tags-row rv"><div class="tag" style="--r:3deg"><span class="string"></span><h3>الخامة</h3><span class="mat">الحب</span><span class="rule"></span><p>وهذا هو السر الذي لا يُشترى ولا يُقلَّد.</p><span class="no latin">No. 04</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- letter -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow latin rv">A Letter</span>
+    <h2 class="rv">رسالة إلى فرح</h2>
+    <p class="lede rv">كُتبت بعناية… كما تصنعين قطعكِ.</p>
+    <article class="letter rv">
+      <div class="wax-mini" aria-hidden="true">ف</div>
+      <div class="to">إلى <b>فرح</b>،</div>
+      <p>في زمنٍ تُصنع فيه الأشياء بالآلاف وبلا روح، تختارين أن تصنعي القطعة الواحدة بيديكِ، بصبرٍ وحبٍّ وإتقان. وهذا وحده يجعلكِ مختلفة.</p>
+      <p>كل قطعة تخرج من بين يديكِ تحمل شيئًا منكِ: ذوقكِ، وتعبكِ، وساعاتٍ طويلة لم يرها أحد. لكننا نراها، ونقدّرها، ونفخر بها.</p>
+      <p>لا تدعي يومًا متعبًا أو قطعة لم تكتمل كما أردتِ تُقنعكِ بغير الحقيقة: أنتِ موهوبة، وما تصنعينه له قيمة حقيقية في حياة من يقتنيه.</p>
+      <p class="end">استمري… فما تصنعه يداكِ لا يتكرر.</p>
+      <div class="sign">عبدالله<small>مع خالص التقدير</small></div>
+    </article>
+  </div>
+</section>
+
+<!-- process -->
+<section class="materials">
+  <div class="wrap">
+    <span class="eyebrow latin rv">The Process</span>
+    <h2 class="rv">مراحل الصنعة</h2>
+    <p class="lede rv">من فكرة صغيرة… إلى قطعة يحتفظ بها أحدهم إلى الأبد.</p>
+    <div class="steps">
+      <div class="step rv"><span class="num">١</span><div class="txt"><h3>الفكرة</h3><p>تلمع في رأسها، فلا تتركها حتى تصير شيئًا.</p></div></div>
+      <div class="step rv"><span class="num">٢</span><div class="txt"><h3>الرسم</h3><p>خطوط أولى على الورق، تُعاد حتى تستقيم.</p></div></div>
+      <div class="step rv"><span class="num">٣</span><div class="txt"><h3>الخامة</h3><p>تختارها بعناية، كأنها تختار صديقًا.</p></div></div>
+      <div class="step rv"><span class="num">٤</span><div class="txt"><h3>اليدان</h3><p>هنا يحدث السحر، بهدوء وصبر وحب.</p></div></div>
+      <div class="step next rv"><span class="num">✦</span><div class="txt"><h3>القطعة القادمة</h3><p>أجمل ما ستصنعينه… لم يكتمل بعد.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- finale -->
+<section class="finale" id="finale">
+  <div class="wrap">
+    <span class="eyebrow latin rv">Sealed for You</span>
+    <h2 class="rv">رسالة مختومة باسمكِ</h2>
+    <p class="lede rv">قرارٌ رسمي صدر بعد مراجعة دقيقة لأعمالكِ. اكسري الختم لتطّلعي عليه.</p>
+    <div class="seal-zone">
+      <button class="seal-btn" id="seal" type="button" aria-label="اكسري الختم">ف</button>
+      <span class="seal-hint">اضغطي على الختم</span>
+    </div>
+    <div class="cert" id="cert" aria-live="polite">
+      <span class="latin">Certificate of Excellence</span>
+      <div class="kind">شهادة تقدير تُمنح إلى</div>
+      <span class="who">فرح</span>
+      <div class="award">أفضل مصممة منتجات حرفية</div>
+      <div class="ornament"><i></i></div>
+      <p>تقديرًا لإتقانها وذوقها وصبرها، ولأن كل قطعة تصنعها يداها تحمل روحًا لا تتكرر.</p>
+      <div class="foot">
+        <div>المانح<b>عبدالله</b></div>
+        <div class="latin" style="font-size:.7rem;color:var(--gold)">Atelier Farah</div>
       </div>
     </div>
-    <p class="lead">تحوّلين الأفكار المبعثرة إلى تجارب واضحة وجميلة، يحبها الناس من أول نقرة. هذه الصفحة لكِ… لأنكِ تستحقين أن تُرى.</p>
-    <div class="cursor" aria-hidden="true">
-      <svg viewBox="0 0 22 22"><path d="M3 2l15 7.6-6.3 1.7L8.4 17z" fill="#ff6b5b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <span>فرح</span>
-    </div>
-  </header>
+  </div>
+</section>
 
-  <!-- inspector -->
-  <section>
-    <span class="tag">الخصائص</span>
-    <h2>خصائص فرح</h2>
-    <p class="h-sub">فحصنا التصميم بدقة… والنتيجة كاملة في كل شيء.</p>
-    <div class="inspect">
-      <div class="panel">
-        <div class="panel-head"><b>فرح</b><span>مكوّن رئيسي · لا بديل له</span></div>
-        <div class="props">
-          <div class="prop"><span class="lbl">الإبداع</span><span class="val">100%</span><span class="bar"><i></i></span></div>
-          <div class="prop"><span class="lbl">الاهتمام بالتفاصيل</span><span class="val">100%</span><span class="bar"><i></i></span></div>
-          <div class="prop"><span class="lbl">فهم المستخدم</span><span class="val">100%</span><span class="bar"><i></i></span></div>
-          <div class="prop"><span class="lbl">الشغف بالعمل</span><span class="val">100%</span><span class="bar"><i></i></span></div>
-          <div class="prop inf"><span class="lbl">الصبر على «تعديل بسيط أخير»</span><span class="val">∞</span><span class="bar"><i></i></span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><b>ألوان فرح</b><span>أنماط محفوظة</span></div>
-        <div class="swatches">
-          <div class="sw"><div class="chip" style="--c:#ff6b5b"></div><div class="meta"><b>#شغف</b><small>يشعل كل فكرة</small></div></div>
-          <div class="sw"><div class="chip" style="--c:#7c5cff"></div><div class="meta"><b>#إتقان</b><small>حتى آخر بكسل</small></div></div>
-          <div class="sw"><div class="chip" style="--c:#3fbf8f"></div><div class="meta"><b>#هدوء</b><small>رغم ضغط المواعيد</small></div></div>
-          <div class="sw"><div class="chip" style="--c:#ffc93c"></div><div class="meta"><b>#إبداع</b><small>لا ينفد أبدًا</small></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- sticky notes -->
-  <section>
-    <span class="tag">لوحة الأفكار</span>
-    <h2>لماذا فرح هي الأفضل؟</h2>
-    <p class="h-sub">ملاحظات لاصقة جمعناها… ولم تكفِ اللوحة.</p>
-    <div class="notes">
-      <div class="note" style="--bg:var(--y);--r:-1.6deg"><span class="n">١</span>تبدأ بالمستخدم لا بالشكل، وتسأل «لماذا؟» قبل أن تسأل «كيف؟»</div>
-      <div class="note" style="--bg:var(--p);--r:1.4deg"><span class="n">٢</span>تحوّل الفوضى إلى رحلة واضحة يفهمها أي أحد من أول مرة.</div>
-      <div class="note" style="--bg:var(--m);--r:-.8deg"><span class="n">٣</span>عينها تلتقط بكسلًا واحدًا في غير مكانه… من آخر الغرفة.</div>
-      <div class="note" style="--bg:var(--b);--r:1.8deg"><span class="n">٤</span>تستقبل الملاحظات بصدر رحب، وتعود بتصميم أفضل مما طُلب.</div>
-      <div class="note" style="--bg:var(--o);--r:-1.9deg"><span class="n">٥</span>شغلها يتكلم عنها قبل أن تتكلم هي.</div>
-      <div class="note" style="--bg:var(--l);--r:1deg"><span class="n">٦</span>تصمّم بقلبها قبل أدواتها، وهذا يصل لكل من يستخدم ما تصنعه.</div>
-    </div>
-  </section>
-
-  <!-- message -->
-  <section>
-    <div class="center">
-      <span class="tag">تعليق جديد</span>
-      <h2>رسالة لكِ يا فرح</h2>
-      <p class="h-sub">تعليق على الإطار ١ · لا يحتاج أي تعديل</p>
-    </div>
-    <div class="thread">
-      <div class="pin" aria-hidden="true">ع</div>
-      <div class="comment">
-        <div class="c-head"><span class="who">عبدالله</span><span class="when">الآن</span></div>
-        <p>كل فكرة ترسمينها اليوم ستصبح غدًا شيئًا يستخدمه شخص حقيقي. زرٌّ واضح يوفّر عليه وقته، وشاشة مرتبة تريح يومه، وتجربة سلسة تجعله يبتسم دون أن يعرف السبب… والسبب أنتِ.</p>
-        <p>لا تقلّلي من أثر لمستك، ولا تدعي يومًا متعبًا أو ملاحظة قاسية تُطفئ شغفك. أنتِ موهوبة ومجتهدة، وتتطورين كل يوم، وهذا واضح لكل من يعمل معكِ.</p>
-        <p class="last">استمري… فالعالم يحتاج مصممين مثلكِ.</p>
-        <span class="approved">✓ معتمد</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- version history -->
-  <section>
-    <div class="center">
-      <span class="tag">سجل الإصدارات</span>
-      <h2>رحلة فرح</h2>
-      <p class="h-sub">كل إصدار أفضل من الذي قبله.</p>
-    </div>
-    <div class="versions">
-      <div class="ver"><span class="v">v1.0</span><h3>البداية</h3><p>أول تصميم، وأول شغف، وأول «واو» من المستخدمين.</p></div>
-      <div class="ver"><span class="v">v2.0</span><h3>التطور</h3><p>كل مشروع علّمها شيئًا جديدًا، وكل تحدٍّ صنع منها مصممة أقوى.</p></div>
-      <div class="ver"><span class="v">v3.0</span><h3>اليوم</h3><p>مصممة يُعتمد عليها، ويُفتخر بها، ويُتعلّم منها.</p></div>
-      <div class="ver next"><span class="v">قريبًا</span><h3>الإصدار القادم</h3><p>أفضل نسخة منكِ… لم تُطلق بعد.</p></div>
-    </div>
-  </section>
-
-  <!-- finale -->
-  <section class="finale">
-    <span class="tag">جاهزة للإطلاق</span>
-    <h2>أجمل تصاميمك لم تأتِ بعد</h2>
-    <p>استمري يا فرح. كلنا فخورون بكِ، ومتحمسون لكل ما ستصممينه.</p>
-    <button class="ship" id="ship" type="button">اضغطي للاحتفال ✦</button>
-    <div class="shipped" id="shipped" aria-live="polite"></div>
-  </section>
-
-  <footer>صُمّمت هذه الصفحة بكل تقدير · <b>عبدالله</b></footer>
-
-</div>
+<footer>
+  <div class="ornament"><i></i></div>
+  صُنعت هذه الصفحة بعناية، كما تصنعين قطعكِ · <b>عبدالله</b>
+</footer>
 
 <script>
-  // fill the property bars when the panel scrolls into view
+  // reveal on scroll
   (function(){
-    var panels = document.querySelectorAll('.panel');
-    if(!('IntersectionObserver' in window)){ panels.forEach(function(p){p.classList.add('in')}); return; }
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.3});
-    panels.forEach(function(p){ io.observe(p); });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){ io.observe(e); });
   })();
 
-  // celebrate button
+  // break the seal
   (function(){
-    var btn = document.getElementById('ship'), out = document.getElementById('shipped');
-    var msgs = [
-      'تم النشر! العالم صار أجمل بتصاميمك ✦',
-      'أفضل مصممة منتجات… رسميًا.',
-      'مرة ثانية؟ تستحقين احتفالًا كل يوم.'
-    ];
-    var k = 0;
+    var seal = document.getElementById('seal'), fin = document.getElementById('finale');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var colors = ['#7c5cff','#ff6b5b','#ffc93c','#3fbf8f','#5aa9ff'];
-    btn.addEventListener('click', function(){
-      out.textContent = msgs[k++ % msgs.length];
+    var golds = ['#e2c48f','#c9a66b','#f7e3b8','#b8925a','#fff1d2'];
+    seal.addEventListener('click', function(){
+      var r = seal.getBoundingClientRect(), x0 = r.left + r.width/2, y0 = r.top + r.height/2;
+      fin.classList.add('opened');
       if(reduce || !document.body.animate) return;
-      var r = btn.getBoundingClientRect(), x0 = r.left + r.width/2, y0 = r.top;
-      for(var i = 0; i < 70; i++){
-        var d = document.createElement('i'), s = 6 + Math.random()*8, shape = i % 3;
-        d.className = 'bit';
-        d.style.cssText = 'left:'+x0+'px;top:'+y0+'px;width:'+s+'px;height:'+(shape===2 ? s*.45 : s)+'px;background:'+colors[i%colors.length]+';border-radius:'+(shape===0 ? '50%' : '2px');
+      for(var i = 0; i < 60; i++){
+        var d = document.createElement('i'), s = 3 + Math.random()*6;
+        d.className = 'dust';
+        d.style.cssText = 'left:'+x0+'px;top:'+y0+'px;width:'+s+'px;height:'+s+'px;background:'+golds[i%golds.length]+';box-shadow:0 0 8px '+golds[i%golds.length];
         document.body.appendChild(d);
-        var ang = (-90 + (Math.random()-.5)*130) * Math.PI/180, v = 160 + Math.random()*260;
+        var ang = Math.random()*Math.PI*2, v = 80 + Math.random()*220;
         var dx = Math.cos(ang)*v, dy = Math.sin(ang)*v;
         d.animate([
-          {transform:'translate(-50%,-50%) rotate(0deg)', opacity:1},
-          {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+(Math.random()*540)+'deg)', opacity:1, offset:.55},
-          {transform:'translate(calc(-50% + '+(dx*1.2)+'px), calc(-50% + '+(dy+360)+'px)) rotate('+(Math.random()*900)+'deg)', opacity:0}
-        ], {duration:1600 + Math.random()*900, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(d);
+          {transform:'translate(-50%,-50%) scale(1)', opacity:1},
+          {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+(dy+120)+'px)) scale(.2)', opacity:0}
+        ], {duration:1400 + Math.random()*1200, easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(d);
       }
     });
   })();
