@@ -1,252 +1,405 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Best Cats in the World · for Taif</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<title>فرح · أفضل مصممة منتجات</title>
+<meta name="description" content="صفحة صغيرة لفرح، أفضل مصممة منتجات، لأن تصاميمها تستحق أن يُحتفى بها.">
+<meta property="og:title" content="فرح · أفضل مصممة منتجات">
+<meta property="og:description" content="لأن كل تفصيلة تصممينها تصنع فرقًا.">
+<meta name="theme-color" content="#7c5cff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c5cff'/><path d='M10 7l14 8-6.2 1.7L14.6 23z' fill='white'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Caveat:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
-    --paper:#faf3e7;
-    --ink:#3f3428;
-    --soft:#8a7a66;
-    --accent:#c96f4a;
-    --leaf:#7d925c;
-    --card:#fffdf7;
+    --canvas:#f4f3f0;
+    --dot:#d6d2ca;
+    --ink:#1f1d2b;
+    --muted:#6b6878;
+    --sel:#7c5cff;
+    --sel-dark:#5a3fe0;
+    --sel-soft:#ece7ff;
+    --coral:#ff6b5b;
+    --card:#ffffff;
+    --line:#e6e3dc;
+    --y:#ffe28a; --p:#ffc9d5; --m:#c3f0da; --b:#d2e2ff; --o:#ffd6b3; --l:#e3dbff;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   body{
-    background:var(--paper);
-    background-image:radial-gradient(#e9dcc5 1px, transparent 1.4px);
-    background-size:26px 26px;
+    background:var(--canvas);
+    background-image:radial-gradient(var(--dot) 1px, transparent 1.3px);
+    background-size:22px 22px;
     color:var(--ink);
-    font-family:'Fraunces', Georgia, serif;
+    font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;
+    line-height:1.7;
     overflow-x:hidden;
   }
-  .wrap{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 16px 56px}
+  section{margin-bottom:96px}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.85rem;font-weight:500;
+    color:var(--sel);background:var(--sel-soft);
+    padding:3px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  .tag::before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
+  h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;line-height:1.3;margin-bottom:6px}
+  .h-sub{color:var(--muted);margin-bottom:28px}
+  .center{text-align:center}
 
-  /* ---------- header ---------- */
-  header{text-align:center;margin-bottom:64px;position:relative}
-  .bism{
-    font-family:'Aref Ruqaa', serif;
-    font-size:1.5rem;
-    color:var(--accent);
-    margin-bottom:10px;
-  }
-  h1{
-    font-size:clamp(2.4rem,7vw,4.2rem);
-    font-weight:900;
-    line-height:1.05;
-    letter-spacing:-.02em;
-  }
-  h1 .hl{
+  /* ---------- hero ---------- */
+  .hero{position:relative;text-align:center;padding:36px 0 8px;overflow-x:clip}
+  .sel-wrap{display:inline-block;max-width:100%;text-align:start}
+  .frame-name{font-size:.8rem;color:var(--sel);font-weight:500;margin-bottom:6px}
+  .sel{
     position:relative;
-    white-space:nowrap;
+    border:1.5px solid var(--sel);
+    background:rgba(255,255,255,.6);
+    padding:22px clamp(18px,6vw,64px) 34px;
+    text-align:center;
   }
-  h1 .hl::after{
-    content:"";
-    position:absolute;left:-2%;right:-2%;bottom:6%;
-    height:.38em;
-    background:#f3c98b;
-    z-index:-1;
-    transform:rotate(-1.2deg);
-    border-radius:3px;
+  .handle{position:absolute;width:10px;height:10px;background:#fff;border:1.5px solid var(--sel)}
+  .tl{top:-6px;left:-6px}.tr{top:-6px;right:-6px}.bl{bottom:-6px;left:-6px}.br{bottom:-6px;right:-6px}
+  .dims{
+    position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+    background:var(--sel);color:#fff;font-size:.75rem;
+    padding:1px 10px;border-radius:4px;direction:ltr;white-space:nowrap;
   }
-  .sub{
-    font-family:'Caveat', cursive;
-    font-size:clamp(1.4rem,3.5vw,1.9rem);
-    color:var(--soft);
-    margin-top:16px;
-    transform:rotate(-1deg);
+  .eyebrow{font-weight:500;color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem)}
+  h1{font-weight:700;line-height:1.2}
+  h1 .name{
+    display:block;
+    font-family:'Aref Ruqaa',serif;
+    font-size:clamp(5rem,20vw,9.5rem);
+    line-height:1.1;
+    padding-bottom:.38em;
   }
-  .sub b{color:var(--accent)}
+  h1 .title{display:block;font-size:clamp(1.45rem,5vw,2.6rem)}
+  h1 mark{
+    color:inherit;padding:0 6px;
+    background:linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%);
+  }
+  .lead{max-width:580px;margin:40px auto 0;font-size:clamp(1.05rem,2.6vw,1.2rem);color:var(--muted)}
 
-  .paws{display:flex;justify-content:center;gap:26px;margin-top:26px}
-  .paws svg{width:26px;height:26px;opacity:.55}
-  .paws svg:nth-child(2){transform:rotate(18deg) translateY(6px)}
-  .paws svg:nth-child(3){transform:rotate(-14deg)}
-  .paws svg:nth-child(4){transform:rotate(10deg) translateY(6px)}
+  .cursor{
+    position:absolute;top:58%;left:6%;
+    display:flex;align-items:flex-start;direction:ltr;
+    pointer-events:none;
+    animation:roam 10s ease-in-out infinite;
+  }
+  .cursor svg{width:22px;height:22px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+  .cursor span{
+    background:var(--coral);color:#fff;font-size:.8rem;font-weight:500;
+    padding:1px 10px;border-radius:4px 999px 999px 999px;
+    margin-top:16px;white-space:nowrap;
+  }
+  @keyframes roam{
+    0%,100%{transform:translate(0,0)}
+    25%{transform:translate(min(44vw,360px),-170px)}
+    50%{transform:translate(min(62vw,580px),-60px)}
+    75%{transform:translate(min(22vw,200px),30px)}
+  }
 
-  /* ---------- polaroids ---------- */
-  .cats{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:44px;
-    margin-bottom:80px;
-  }
-  .polaroid{
-    background:var(--card);
-    padding:16px 16px 20px;
-    width:min(340px,90vw);
-    box-shadow:0 3px 8px rgba(63,52,40,.14), 0 14px 30px rgba(63,52,40,.10);
-    border:1px solid #efe3cd;
-    position:relative;
-    transition:transform .35s ease;
-  }
-  .polaroid:nth-child(1){transform:rotate(-2.4deg)}
-  .polaroid:nth-child(2){transform:rotate(1.8deg) translateY(14px)}
-  .polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
-  .tape{
-    position:absolute;top:-14px;left:50%;
-    width:110px;height:30px;
-    background:rgba(214,182,120,.45);
-    transform:translateX(-50%) rotate(-3deg);
-    border-left:1px dashed rgba(160,130,80,.4);
-    border-right:1px dashed rgba(160,130,80,.4);
-  }
-  .polaroid:nth-child(2) .tape{transform:translateX(-50%) rotate(4deg)}
-  .frame{
-    background:#f6ead3;
-    border-radius:4px;
+  /* ---------- panels ---------- */
+  .inspect{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+  @media (max-width:740px){.inspect{grid-template-columns:1fr}}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 1px 2px rgba(31,29,43,.05),0 10px 28px rgba(31,29,43,.07);
     overflow:hidden;
   }
-  .frame svg{display:block;width:100%;height:auto}
-  .cap{
-    text-align:center;
-    font-family:'Caveat', cursive;
-    font-size:1.7rem;
-    font-weight:700;
-    margin-top:12px;
+  .panel-head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:12px 18px;border-bottom:1px solid var(--line);
+    font-size:.85rem;color:var(--muted);
   }
-  .cap small{
-    display:block;
-    font-size:1.15rem;
-    font-weight:500;
-    color:var(--soft);
+  .panel-head b{color:var(--ink);font-weight:600;font-size:.95rem}
+  .props{padding:6px 18px 12px}
+  .prop{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;
+    padding:12px 0;border-bottom:1px dashed var(--line);align-items:center;
+  }
+  .prop:last-child{border-bottom:0}
+  .prop .lbl{font-weight:500}
+  .prop .val{direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--sel);font-variant-numeric:tabular-nums}
+  .bar{grid-column:1 / -1;height:8px;border-radius:99px;background:#efedf6;overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:100%;border-radius:inherit;
+    background:linear-gradient(270deg,var(--sel),#a891ff);
+    transform-origin:right center;
+  }
+  .js .panel .bar i{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  .js .panel.in .bar i{transform:none}
+  .js .panel.in .prop:nth-child(2) .bar i{transition-delay:.12s}
+  .js .panel.in .prop:nth-child(3) .bar i{transition-delay:.24s}
+  .js .panel.in .prop:nth-child(4) .bar i{transition-delay:.36s}
+  .js .panel.in .prop:nth-child(5) .bar i{transition-delay:.48s}
+  .prop.inf .val{color:var(--coral);font-size:1.3rem;line-height:1}
+  .prop.inf .bar i{
+    background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,#ff9388 10px 20px);
+    background-size:28px 28px;
+    animation:stripes .9s linear infinite;
+  }
+  @keyframes stripes{to{background-position:28px 0}}
+
+  .swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px 18px}
+  .sw{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .sw .chip{height:70px;background:var(--c)}
+  .sw .meta{padding:8px 10px 10px;font-size:.85rem;line-height:1.5}
+  .sw .meta b{display:block;font-weight:600;font-size:.95rem}
+  .sw .meta small{color:var(--muted);font-size:.8rem}
+
+  /* ---------- sticky notes ---------- */
+  .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+  .note{
+    background:var(--bg);
+    padding:20px 20px 24px;min-height:170px;
+    box-shadow:0 2px 3px rgba(0,0,0,.06),0 12px 22px rgba(31,29,43,.09);
+    transform:rotate(var(--r));
+    transition:transform .25s ease,box-shadow .25s ease;
+    font-size:1.08rem;font-weight:500;line-height:1.8;
+    border-radius:2px 2px 18px 2px;
+  }
+  .note:hover{transform:rotate(0) translateY(-5px);box-shadow:0 4px 6px rgba(0,0,0,.06),0 18px 30px rgba(31,29,43,.12)}
+  .note .n{display:block;font-family:'Aref Ruqaa',serif;font-size:1.7rem;opacity:.45;line-height:1;margin-bottom:10px}
+
+  /* ---------- comment ---------- */
+  .thread{display:flex;gap:14px;align-items:flex-start;max-width:740px;margin:0 auto}
+  .pin{
+    flex:none;width:46px;height:46px;
+    border-radius:50% 50% 4px 50%;
+    background:var(--sel);color:#fff;
+    display:grid;place-items:center;font-weight:600;font-size:1.1rem;
+    box-shadow:0 4px 12px rgba(124,92,255,.35);
+  }
+  .comment{
+    flex:1;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px clamp(18px,4vw,28px) 24px;
+    box-shadow:0 1px 2px rgba(31,29,43,.05),0 10px 28px rgba(31,29,43,.07);
+  }
+  .c-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+  .c-head .who{font-weight:600}
+  .c-head .when{font-size:.8rem;color:var(--muted)}
+  .comment p{font-size:clamp(1.08rem,2.8vw,1.25rem);line-height:1.95}
+  .comment p + p{margin-top:14px}
+  .comment .last{font-weight:600;color:var(--sel)}
+  .approved{
+    display:inline-flex;align-items:center;gap:6px;margin-top:18px;
+    font-size:.85rem;font-weight:600;color:#1d8a5f;background:#dff6ea;
+    padding:4px 12px;border-radius:999px;
   }
 
-  /* ---------- reasons list ---------- */
-  .reasons{
-    background:var(--card);
-    border:1px solid #efe3cd;
-    border-radius:6px;
-    box-shadow:0 3px 8px rgba(63,52,40,.10);
-    padding:38px 34px;
-    margin-bottom:80px;
-    transform:rotate(-.5deg);
-    position:relative;
+  /* ---------- versions ---------- */
+  .versions{max-width:740px;margin:0 auto;position:relative;padding-inline-start:34px}
+  .versions::before{content:"";position:absolute;inset-inline-start:10px;top:10px;bottom:30px;width:2px;background:#d6d2ca}
+  .ver{position:relative;padding-bottom:28px}
+  .ver::before{
+    content:"";position:absolute;inset-inline-start:-31px;top:7px;
+    width:12px;height:12px;border-radius:50%;
+    background:#fff;border:2px solid var(--sel);
   }
-  .reasons h2{
-    font-size:1.6rem;font-weight:800;margin-bottom:20px;
+  .ver .v{
+    display:inline-block;direction:ltr;unicode-bidi:isolate;
+    font-size:.8rem;font-weight:600;color:var(--sel);background:var(--sel-soft);
+    padding:0 8px;border-radius:6px;
   }
-  .reasons h2 span{font-family:'Aref Ruqaa',serif;color:var(--accent);font-weight:400;font-size:1.2rem;margin-left:10px}
-  .reasons ol{list-style:none;counter-reset:r}
-  .reasons li{
-    counter-increment:r;
-    padding:10px 0 10px 46px;
-    position:relative;
-    font-size:1.08rem;
-    line-height:1.55;
-    border-bottom:1px dashed #e4d5b8;
-  }
-  .reasons li:last-child{border-bottom:none}
-  .reasons li::before{
-    content:counter(r);
-    position:absolute;left:0;top:9px;
-    width:30px;height:30px;
-    border:2px solid var(--accent);
-    border-radius:50% 46% 52% 48%;
-    color:var(--accent);
-    font-weight:700;
-    display:flex;align-items:center;justify-content:center;
-    font-size:.95rem;
-    transform:rotate(-4deg);
-  }
-  .reasons li:nth-child(even)::before{transform:rotate(5deg);border-radius:47% 53% 45% 55%}
+  .ver h3{font-size:1.15rem;font-weight:600;margin:6px 0 2px}
+  .ver p{color:var(--muted)}
+  .ver.next::before{background:var(--coral);border-color:var(--coral);animation:pulse 2s ease-out infinite}
+  .ver.next .v{background:#ffe3df;color:var(--coral)}
+  .ver.next h3{color:var(--coral)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,91,.45)}100%{box-shadow:0 0 0 12px rgba(255,107,91,0)}}
 
-  /* ---------- certificate ---------- */
-  .cert{
-    text-align:center;
-    background:var(--card);
-    border:3px double var(--accent);
-    outline:1px solid #efe3cd;
-    outline-offset:8px;
-    padding:46px 30px 40px;
-    margin:0 8px 70px;
-    transform:rotate(.6deg);
-    position:relative;
+  /* ---------- finale ---------- */
+  .finale{
+    text-align:center;background:var(--ink);color:#fff;
+    border-radius:24px;padding:56px 20px 48px;
   }
-  .cert .medal{width:64px;height:64px;margin-bottom:8px}
-  .cert h2{
-    font-size:clamp(1.6rem,5vw,2.3rem);
-    font-weight:900;
-    margin-bottom:6px;
+  .finale .tag{background:rgba(255,255,255,.1);color:#cbbfff}
+  .finale h2{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:10px}
+  .finale p{color:#c9c6d6;max-width:520px;margin:0 auto 30px;font-size:1.1rem}
+  .ship{
+    font:inherit;font-weight:600;font-size:1.1rem;
+    background:var(--sel);color:#fff;border:0;border-radius:12px;
+    padding:14px 30px;cursor:pointer;
+    box-shadow:0 6px 0 var(--sel-dark);
+    transition:transform .1s ease,box-shadow .1s ease;
   }
-  .cert .ar{
-    font-family:'Aref Ruqaa',serif;
-    font-size:1.6rem;
-    color:var(--accent);
-    margin-bottom:14px;
-  }
-  .cert p{color:var(--soft);font-size:1.05rem;max-width:480px;margin:0 auto;line-height:1.6}
-  .cert .name{
-    font-family:'Caveat',cursive;
-    font-size:3rem;
-    color:var(--accent);
-    margin:14px 0 4px;
-    transform:rotate(-2deg);
-    display:inline-block;
-  }
-  .cert .stamp{
-    position:absolute;right:18px;bottom:16px;
-    font-family:'Caveat',cursive;
-    color:var(--leaf);
-    border:2px solid var(--leaf);
-    border-radius:50% 45% 55% 48%;
-    padding:8px 14px;
-    transform:rotate(-12deg);
-    font-size:1.05rem;
-    opacity:.85;
-  }
-  @media (max-width:560px){ .cert .stamp{position:static;display:inline-block;margin-top:18px} }
+  .ship:hover{background:#8a6dff}
+  .ship:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sel-dark)}
+  .ship:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .shipped{margin-top:20px;min-height:1.8em;color:var(--y);font-weight:500;font-size:1.1rem}
+  .bit{position:fixed;pointer-events:none;z-index:50}
 
-  footer{
-    text-align:center;
-    font-family:'Caveat',cursive;
-    font-size:1.5rem;
-    color:var(--soft);
+  footer{text-align:center;color:var(--muted);font-size:.95rem}
+  footer b{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:var(--sel);font-weight:700}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
-  footer .heart{color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <h1>The <span class="hl">Best&nbsp;Cat&nbsp;Mom</span><br>in the Whole World</h1>
-    <p class="sub">her name is <b>Taif</b> — and her two lucky cats can confirm. this is simply a scientific fact.</p>
-    <div class="paws">
-      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
-      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
-      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
-      <svg viewBox="0 0 24 24" fill="#3f3428"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.1"/><circle cx="10.2" cy="7.4" r="2.1"/><circle cx="14.8" cy="7.4" r="2.1"/><circle cx="19" cy="10" r="2.1"/></svg>
+  <!-- hero -->
+  <header class="hero">
+    <div class="sel-wrap">
+      <div class="frame-name">الإطار ١ / فرح</div>
+      <div class="sel">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        <p class="eyebrow">مصممة منتجات</p>
+        <h1>
+          <span class="name">فرح</span>
+          <span class="title"><mark>أفضل</mark> مصممة منتجات</span>
+        </h1>
+        <span class="dims">∞ × ∞</span>
+      </div>
+    </div>
+    <p class="lead">تحوّلين الأفكار المبعثرة إلى تجارب واضحة وجميلة، يحبها الناس من أول نقرة. هذه الصفحة لكِ… لأنكِ تستحقين أن تُرى.</p>
+    <div class="cursor" aria-hidden="true">
+      <svg viewBox="0 0 22 22"><path d="M3 2l15 7.6-6.3 1.7L8.4 17z" fill="#ff6b5b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>فرح</span>
     </div>
   </header>
 
-  <section class="cert">
-    <svg class="medal" viewBox="0 0 64 64">
-      <circle cx="32" cy="28" r="18" fill="#f3c98b" stroke="#c96f4a" stroke-width="3"/>
-      <path d="M32 18 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1 Z" fill="#c96f4a"/>
-      <path d="M24 44 l-6 14 8 -4 4 8 5 -14 M40 44 l6 14 -8 -4 -4 8 -5 -14" fill="#c96f4a"/>
-    </svg>
-    <h2>Certificate of Best Cat Mom</h2>
-    <div class="ar">شهادة أفضل أم قطط في العالم</div>
-    <p>This certificate is proudly awarded to</p>
-    <div class="name">Taif</div>
-    <p>for unlimited head scratches, treat deliveries at 3am without complaint,
-       serving as a full-time personal pillow, and forgiving every single thing
-       they have ever knocked off the table — with love, every time.</p>
-    <div class="stamp">100% official ✓</div>
+  <!-- inspector -->
+  <section>
+    <span class="tag">الخصائص</span>
+    <h2>خصائص فرح</h2>
+    <p class="h-sub">فحصنا التصميم بدقة… والنتيجة كاملة في كل شيء.</p>
+    <div class="inspect">
+      <div class="panel">
+        <div class="panel-head"><b>فرح</b><span>مكوّن رئيسي · لا بديل له</span></div>
+        <div class="props">
+          <div class="prop"><span class="lbl">الإبداع</span><span class="val">100%</span><span class="bar"><i></i></span></div>
+          <div class="prop"><span class="lbl">الاهتمام بالتفاصيل</span><span class="val">100%</span><span class="bar"><i></i></span></div>
+          <div class="prop"><span class="lbl">فهم المستخدم</span><span class="val">100%</span><span class="bar"><i></i></span></div>
+          <div class="prop"><span class="lbl">الشغف بالعمل</span><span class="val">100%</span><span class="bar"><i></i></span></div>
+          <div class="prop inf"><span class="lbl">الصبر على «تعديل بسيط أخير»</span><span class="val">∞</span><span class="bar"><i></i></span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b>ألوان فرح</b><span>أنماط محفوظة</span></div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="--c:#ff6b5b"></div><div class="meta"><b>#شغف</b><small>يشعل كل فكرة</small></div></div>
+          <div class="sw"><div class="chip" style="--c:#7c5cff"></div><div class="meta"><b>#إتقان</b><small>حتى آخر بكسل</small></div></div>
+          <div class="sw"><div class="chip" style="--c:#3fbf8f"></div><div class="meta"><b>#هدوء</b><small>رغم ضغط المواعيد</small></div></div>
+          <div class="sw"><div class="chip" style="--c:#ffc93c"></div><div class="meta"><b>#إبداع</b><small>لا ينفد أبدًا</small></div></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    made with <span class="heart">♥</span> from Abdullah
-  </footer>
+  <!-- sticky notes -->
+  <section>
+    <span class="tag">لوحة الأفكار</span>
+    <h2>لماذا فرح هي الأفضل؟</h2>
+    <p class="h-sub">ملاحظات لاصقة جمعناها… ولم تكفِ اللوحة.</p>
+    <div class="notes">
+      <div class="note" style="--bg:var(--y);--r:-1.6deg"><span class="n">١</span>تبدأ بالمستخدم لا بالشكل، وتسأل «لماذا؟» قبل أن تسأل «كيف؟»</div>
+      <div class="note" style="--bg:var(--p);--r:1.4deg"><span class="n">٢</span>تحوّل الفوضى إلى رحلة واضحة يفهمها أي أحد من أول مرة.</div>
+      <div class="note" style="--bg:var(--m);--r:-.8deg"><span class="n">٣</span>عينها تلتقط بكسلًا واحدًا في غير مكانه… من آخر الغرفة.</div>
+      <div class="note" style="--bg:var(--b);--r:1.8deg"><span class="n">٤</span>تستقبل الملاحظات بصدر رحب، وتعود بتصميم أفضل مما طُلب.</div>
+      <div class="note" style="--bg:var(--o);--r:-1.9deg"><span class="n">٥</span>شغلها يتكلم عنها قبل أن تتكلم هي.</div>
+      <div class="note" style="--bg:var(--l);--r:1deg"><span class="n">٦</span>تصمّم بقلبها قبل أدواتها، وهذا يصل لكل من يستخدم ما تصنعه.</div>
+    </div>
+  </section>
+
+  <!-- message -->
+  <section>
+    <div class="center">
+      <span class="tag">تعليق جديد</span>
+      <h2>رسالة لكِ يا فرح</h2>
+      <p class="h-sub">تعليق على الإطار ١ · لا يحتاج أي تعديل</p>
+    </div>
+    <div class="thread">
+      <div class="pin" aria-hidden="true">ع</div>
+      <div class="comment">
+        <div class="c-head"><span class="who">عبدالله</span><span class="when">الآن</span></div>
+        <p>كل فكرة ترسمينها اليوم ستصبح غدًا شيئًا يستخدمه شخص حقيقي. زرٌّ واضح يوفّر عليه وقته، وشاشة مرتبة تريح يومه، وتجربة سلسة تجعله يبتسم دون أن يعرف السبب… والسبب أنتِ.</p>
+        <p>لا تقلّلي من أثر لمستك، ولا تدعي يومًا متعبًا أو ملاحظة قاسية تُطفئ شغفك. أنتِ موهوبة ومجتهدة، وتتطورين كل يوم، وهذا واضح لكل من يعمل معكِ.</p>
+        <p class="last">استمري… فالعالم يحتاج مصممين مثلكِ.</p>
+        <span class="approved">✓ معتمد</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- version history -->
+  <section>
+    <div class="center">
+      <span class="tag">سجل الإصدارات</span>
+      <h2>رحلة فرح</h2>
+      <p class="h-sub">كل إصدار أفضل من الذي قبله.</p>
+    </div>
+    <div class="versions">
+      <div class="ver"><span class="v">v1.0</span><h3>البداية</h3><p>أول تصميم، وأول شغف، وأول «واو» من المستخدمين.</p></div>
+      <div class="ver"><span class="v">v2.0</span><h3>التطور</h3><p>كل مشروع علّمها شيئًا جديدًا، وكل تحدٍّ صنع منها مصممة أقوى.</p></div>
+      <div class="ver"><span class="v">v3.0</span><h3>اليوم</h3><p>مصممة يُعتمد عليها، ويُفتخر بها، ويُتعلّم منها.</p></div>
+      <div class="ver next"><span class="v">قريبًا</span><h3>الإصدار القادم</h3><p>أفضل نسخة منكِ… لم تُطلق بعد.</p></div>
+    </div>
+  </section>
+
+  <!-- finale -->
+  <section class="finale">
+    <span class="tag">جاهزة للإطلاق</span>
+    <h2>أجمل تصاميمك لم تأتِ بعد</h2>
+    <p>استمري يا فرح. كلنا فخورون بكِ، ومتحمسون لكل ما ستصممينه.</p>
+    <button class="ship" id="ship" type="button">اضغطي للاحتفال ✦</button>
+    <div class="shipped" id="shipped" aria-live="polite"></div>
+  </section>
+
+  <footer>صُمّمت هذه الصفحة بكل تقدير · <b>عبدالله</b></footer>
 
 </div>
+
+<script>
+  // fill the property bars when the panel scrolls into view
+  (function(){
+    var panels = document.querySelectorAll('.panel');
+    if(!('IntersectionObserver' in window)){ panels.forEach(function(p){p.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.3});
+    panels.forEach(function(p){ io.observe(p); });
+  })();
+
+  // celebrate button
+  (function(){
+    var btn = document.getElementById('ship'), out = document.getElementById('shipped');
+    var msgs = [
+      'تم النشر! العالم صار أجمل بتصاميمك ✦',
+      'أفضل مصممة منتجات… رسميًا.',
+      'مرة ثانية؟ تستحقين احتفالًا كل يوم.'
+    ];
+    var k = 0;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var colors = ['#7c5cff','#ff6b5b','#ffc93c','#3fbf8f','#5aa9ff'];
+    btn.addEventListener('click', function(){
+      out.textContent = msgs[k++ % msgs.length];
+      if(reduce || !document.body.animate) return;
+      var r = btn.getBoundingClientRect(), x0 = r.left + r.width/2, y0 = r.top;
+      for(var i = 0; i < 70; i++){
+        var d = document.createElement('i'), s = 6 + Math.random()*8, shape = i % 3;
+        d.className = 'bit';
+        d.style.cssText = 'left:'+x0+'px;top:'+y0+'px;width:'+s+'px;height:'+(shape===2 ? s*.45 : s)+'px;background:'+colors[i%colors.length]+';border-radius:'+(shape===0 ? '50%' : '2px');
+        document.body.appendChild(d);
+        var ang = (-90 + (Math.random()-.5)*130) * Math.PI/180, v = 160 + Math.random()*260;
+        var dx = Math.cos(ang)*v, dy = Math.sin(ang)*v;
+        d.animate([
+          {transform:'translate(-50%,-50%) rotate(0deg)', opacity:1},
+          {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+(Math.random()*540)+'deg)', opacity:1, offset:.55},
+          {transform:'translate(calc(-50% + '+(dx*1.2)+'px), calc(-50% + '+(dy+360)+'px)) rotate('+(Math.random()*900)+'deg)', opacity:0}
+        ], {duration:1600 + Math.random()*900, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(d);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
