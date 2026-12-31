@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{PAGE_DESCRIPTION}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{PAGE_URL}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{PAGE_DESCRIPTION}}">
+<meta property="og:image" content="{{PAGE_URL}}cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233b6c8c' stroke='%23d9a566' stroke-width='3.4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d8321f'/%3E%3C/svg%3E">
+<style>{{STYLE}}</style>
+</head>
+<body class="night asking">
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<img id="still" alt="" hidden>
+
+<main>
+  <header id="ask">
+    <h1 id="ask-line"></h1>
+    <p>{{ASK_HOW}}</p>
+  </header>
+
+  <svg id="needle" aria-hidden="true">
+    <defs>
+      <clipPath id="above"><rect x="-900" y="-1400" width="1800" height="1400"/></clipPath>
+      <linearGradient id="steel" x1="-2.6" x2="2.6" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#5d6674"/><stop offset=".34" stop-color="#fff6e4"/><stop offset=".6" stop-color="#aab4c0"/><stop offset="1" stop-color="#3b4350"/>
+      </linearGradient>
+    </defs>
+    <g id="needle-at"><g clip-path="url(#above)"><g id="pull">
+      <path class="strand" d="M0-104C16-150-46-196-22-272S70-380 34-470-60-620-10-900"/>
+      <path class="strand shine" d="M0-104C16-150-46-196-22-272S70-380 34-470-60-620-10-900"/>
+      <path d="M0 0C1.3-16 2.2-34 2.4-62L2.7-104C2.7-113 1.6-118 0-118S-2.7-113-2.7-104L-2.4-62C-2.2-34-1.3-16 0 0Z" fill="url(#steel)"/>
+      <path d="M0-111V-101" stroke="#a81c14" stroke-width="2.2" stroke-linecap="round"/>
+    </g></g></g>
+  </svg>
+  <button id="dot" type="button" aria-label="{{ASK_BUTTON}}"></button>
+
+  <p id="month" aria-hidden="true"></p>
+  <p id="sewn" class="sr" aria-live="polite"></p>
+
+  <div id="spots"></div>
+
+  <section id="after" inert>
+    <h2>{{AFTER_TITLE}}</h2>
+    <p>{{AFTER_TEXT}}</p>
+    <div class="row">
+      <button type="button" class="patch" id="turn">{{TURN}}</button>
+      <button type="button" class="patch light" id="keep">{{KEEP}}</button>
+    </div>
+  </section>
+
+  <article id="card" inert aria-labelledby="card-title">
+    <div class="cloth">
+      <div class="top"><span class="label" id="card-label"></span><button type="button" class="quiet" id="close">{{BACK_TO_BOUQUET}}</button></div>
+      <h2 id="card-title" tabindex="-1"></h2>
+      <div id="card-text"></div>
+      <div id="card-letter"></div>
+      <nav id="card-nav">
+        <button type="button" class="quiet" id="previous"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg><span></span></button>
+        <button type="button" class="quiet" id="next"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5"/></svg></button>
+      </nav>
+    </div>
+  </article>
+
+  <div id="tools">
+    <button type="button" id="sound" aria-label="{{SOUND_OFF}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5Z" fill="currentColor" stroke-linejoin="round"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+    <button type="button" id="again" aria-label="{{AGAIN}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2.2-4.9M5.2 4.6v3.6h3.6"/></svg></button>
+  </div>
+</main>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#f3e7d2;font-size:2rem">{{SEWN}}</p></noscript>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
