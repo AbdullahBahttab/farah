@@ -1,378 +1,317 @@
-/* The story: one missing stitch, a year of flowers, and a side nobody sees. */
-const $ = id => document.getElementById(id), body = document.body, card = $('card');
-const query = new URLSearchParams(location.search);
-const today = query.has('on') ? new Date(query.get('on') + 'T12:00') : new Date();   // ?on=2027-05-01 previews another day
-const inNewYear = today >= new Date(2027, 0, 1), thisMonth = inNewYear ? today.getMonth() + 1 : 1;
-const isOpen = month => month === 1 || today >= new Date(2027, month - 1, 1);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = v => Math.min(1, Math.max(0, v)), mix = (a, b, t) => a + (b - a) * t, smooth = t => (t = clamp(t)) * t * (3 - 2 * t);
-const glide = t => (t = clamp(t)) < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-const seconds = () => performance.now() / 1000;
+/* The story: let the old year fly away, blow up the new one, and meet the flowers. */
+const body_ = document.body, query = new URLSearchParams(location.search), ask = $('ask'), KEY = 'farah-party';
+let phase = 'old', anotherDay = false, wide = false, W = 0, H = 0, quality = 1, scale = 1, cues = [], began = 0, holding = false, air = 0, spoken = -1;
 
-let stage = null;
-try { stage = createStage($('stage')); } catch (error) { console.error(error); }
-
-/* ------------------------------------------------ camera */
-const view = { x: 0, y: 0, zoom: 1, turn: 0, time: 0, day: 0, light: [-.4, -.62], lamp: [30, 452, 215], bee: null };
-const eye = { x: 0, y: 0, zoom: 1 };
-let W = 0, H = 0, wide = false, quality = 1, scale = 1;
-let scene = 'name', phase = 'ask', tween = null, spin = null, sewnAt = 0;
-
+/* ---- camera: pixels per unit, and where the middle of the world lands ---- */
+const cam = { unit: 30, x: 0, y: 0 }, EYE = 36, NAMED = [-6.1, -8.0, 6.1, 9.75];
+let scene = 'numbers', tween = null;
 function fit([x0, y0, x1, y1], [left, top, right, bottom]) {
-  const zoom = Math.min((right - left) / (x1 - x0), (bottom - top) / (y1 - y0));
-  return { zoom, x: (left + right) / 2 - (x0 + x1) / 2 * zoom, y: (top + bottom) / 2 - (y0 + y1) / 2 * zoom };
+  const unit = Math.min((right - left) / (x1 - x0), (bottom - top) / (y1 - y0));
+  return { unit, x: (left + right) / 2 - (x0 + x1) / 2 * unit, y: (top + bottom) / 2 + (y0 + y1) / 2 * unit };
 }
-const WHOLE = [-HOOP.rx - 48, -HOOP.ry - 62, HOOP.rx + 48, HOOP.ry + 48];
 function shot() {
-  if (scene === 'name') {
-    const [x0, y0, x1, y1] = HOOP.name, zoom = Math.min(W * .6, H * .46, 560) / (x1 - x0);
-    return { zoom, x: W / 2 - (x0 + x1) / 2 * zoom, y: H * .63 - (y0 + y1) / 2 * zoom };
-  }
-  if (scene === 'bouquet') return fit(WHOLE, wide ? [W * .03, 16, W * .62, H - 16] : [6, 6, W - 6, H - $('after').offsetHeight - 26]);
-  const beside = wide ? [W * .04, 24, W * .6, H - 24] : [12, 12, W - 12, H - card.offsetHeight - 4];
-  if (scene === 'back') return fit(WHOLE, beside);
-  const [x, y, r] = HOOP.places[scene - 1], reach = r * 1.2;
-  return fit([x - reach, y - reach, x + reach, y + reach], beside);
+  if (scene === 'numbers') return wide ? fit([-10.4, -3.3, 10.4, 3.2], [W * .05, H * .36, W * .95, H * .94]) : fit([-4.9, -5.3, 4.9, 5.2], [14, Math.max(168, H * .235), W - 14, H - 26]);
+  const top = $('hello').offsetTop + $('hello').offsetHeight - 4;
+  return wide ? fit(NAMED, [W * .02, top, W * .62, H - 12]) : fit(NAMED, [4, top, W - 4, H - $('talk').offsetHeight - 24]);
 }
-function travel(to, duration) {
-  tween = { from: { ...eye }, start: seconds(), duration: calm ? 0 : duration };
-  scene = to;
-  wake();
-}
+function travel(to, duration) { tween = { from: { ...cam }, start: seconds(), duration: calm ? 0 : duration }; scene = to; }
 function moveCamera(now) {
   const to = shot();
-  if (!tween) { Object.assign(eye, to); return; }
-  const { from, start, duration } = tween, k = duration ? glide((now - start) / duration) : 1;
-  const zoom = from.zoom * (to.zoom / from.zoom) ** k;
-  const pan = Math.abs(from.zoom / to.zoom - 1) < .02 ? k : (1 / from.zoom - 1 / zoom) / (1 / from.zoom - 1 / to.zoom);
-  for (const [axis, middle] of [['x', W / 2], ['y', H / 2]])
-    eye[axis] = middle - mix((middle - from[axis]) / from.zoom, (middle - to[axis]) / to.zoom, pan) * zoom;
-  eye.zoom = zoom;
+  if (!tween) { Object.assign(cam, to); return; }
+  const k = tween.duration ? glide((now - tween.start) / tween.duration) : 1;
+  cam.unit = tween.from.unit * (to.unit / tween.from.unit) ** k; cam.x = mix(tween.from.x, to.x, k); cam.y = mix(tween.from.y, to.y, k);
   if (k === 1) tween = null;
 }
-function sharpness(share) {              // canvas pixels per screen pixel, never more than the eye can use
-  scale = Math.min(devicePixelRatio || 1, 2) * share;
-  scale *= Math.min(1, Math.sqrt(3.4e6 / (W * H * scale * scale)));
-  if (stage) { $('stage').width = Math.round(W * scale); $('stage').height = Math.round(H * scale); }
-  odd = false;                            // a resized canvas is empty: paint it on the very next frame
+const onScreen = ([x, y, z]) => { const w = 1 - z / EYE; return [cam.x + x * cam.unit / w, cam.y - y * cam.unit / w]; };
+const inWorld = (px, py, z = 0) => { const w = 1 - z / EYE; return [(px - cam.x) * w / cam.unit, (cam.y - py) * w / cam.unit, z]; };
+
+function sharpness(share) {
+  scale = Math.min(devicePixelRatio || 1, 2) * share; scale *= Math.min(1, Math.sqrt(3.2e6 / (W * H * scale * scale)));
+  $('stage').width = Math.round(W * scale); $('stage').height = Math.round(H * scale);
 }
 function resize() {
-  W = innerWidth; H = innerHeight; wide = W >= 600 && W / H >= 1.1;
-  sharpness(quality); place(); wake();
-}
-/* buttons and the needle sit on top of the cloth, so they follow it */
-function place() {
-  const at = shot(), css = body.style;
-  if (scene === 'name') {
-    const [x, y, r] = HOOP.dot;
-    css.setProperty('--x', at.x + x * at.zoom + 'px'); css.setProperty('--y', at.y + y * at.zoom + 'px');
-    css.setProperty('--r', r * at.zoom + 1 + 'px'); css.setProperty('--size', Math.max(84, r * at.zoom * 4) + 'px');
-    css.setProperty('--needle', clamp(at.zoom / 1.5) * .35 + .75);
-  }
-  if (scene === 'bouquet') HOOP.places.forEach(([x, y, r], i) => {
-    const s = $('spots').children[i].style;
-    s.left = at.x + x * at.zoom + 'px'; s.top = at.y + y * at.zoom + 'px'; s.width = s.height = 2 * r * at.zoom + 'px';
-  });
-  if (!stage && scene !== 'name') {
-    const s = $('still').style;
-    s.left = at.x - 538 * at.zoom + 'px'; s.top = at.y - 638 * at.zoom + 'px'; s.width = 1076 * at.zoom + 'px'; s.height = 1276 * at.zoom + 'px';
-  }
+  W = innerWidth; H = innerHeight; wide = W >= 640 && W / H >= 1.1;
+  NUMBERS.forEach(b => { if (!b.gone && !b.leaving) b.at = (wide ? b.wide : b.tall).slice(); });
+  sharpness(quality); if (scene === 'numbers') { Object.assign(cam, shot()); placeGo(); } if (phase === 'love') comeCloser();
 }
 
-/* ------------------------------------------------ light: follows a finger, a mouse, or a tilted phone */
-let aim = null, lastTouch = 0;
-function shine(x, y) { aim = [x, y]; lastTouch = seconds(); wake(); }
-addEventListener('pointermove', e => shine((e.clientX / W - .5) * 1.9, (e.clientY / H - .5) * 1.9));
-addEventListener('pointerdown', e => shine((e.clientX / W - .5) * 1.9, (e.clientY / H - .5) * 1.9));
+/* ---- the frame loop ---- */
+let looping = false, before = 0, pace = 16, judged = seconds() + 1.5, chances = 2, odd = false, lastTouch = 0, pointer = null, wave = null, hint = 0;
+function wake() { if (!looping) { looping = true; before = 0; requestAnimationFrame(frame); } }
+function frame() {
+  if (document.hidden) { looping = false; return; }
+  const now = seconds(), gap = before ? Math.min(now - before, .1) : .016;
+  requestAnimationFrame(frame);
+  if (now - lastTouch > 45 && beatNow() === null && (odd = !odd)) return;       // nobody is playing: half the pictures will do
+  if (before && now - before < .25 && now - lastTouch < 40) {   // a slower phone gets a softer picture, not a slower party
+    pace = mix(pace, (now - before) * 1000, .05);
+    const slower = pace > 31 && quality > .6 && now - judged > 1.2, better = pace < 18.5 && quality < 1 && chances > 0 && now - judged > 6;
+    if (slower || better) { if (better) chances--; quality = clamp(better ? quality / .84 : quality * .84, .5, 1); judged = now; pace = 20; sharpness(quality); }
+  }
+  before = now;
+  while (cues.length && now - began >= cues[0][0]) cues.shift()[1]();
+  if (phase === 'gone') flight(now);
+  if (phase === 'new') blow(now, gap);
+  if (now > hint && !calm) {                                    // "me, me!"
+    if (phase === 'old') { hint = now + 2.4; shove(six, 0, 6, 0, 3); six.qv += 7; }
+    if (phase === 'new' && !holding) { hint = now + 1.7; shove(seven, 0, 4, 0, 1); seven.w[2] += pick([-5, 5]); }
+  }
+  playOn(); moveCamera(now); backstage(now, gap);
+  if (pointer && now - lastTouch > 3) pointer = null;
+  if (heart.beating && now > heart.beating) { heart.beating = now + 60 / 63; thump(0, phase === 'love' ? .8 : .4); }
+  world.aim = pointer && phase !== 'old' && phase !== 'new' ? [clamp(pointer[0] / 26, -.3, .3), clamp(pointer[1] / 34, -.22, .22)] : [calm ? 0 : .1 * Math.sin(now * .45), calm ? 0 : .05 * Math.sin(now * .37)];
+  const { cords, balls } = move(now, gap, pointer);
+  if (stage) paint(now, cords, balls, cam, scale);
+}
+function paint(now, cords, balls, c, s, w = W, h = H) {
+  const r = wave ? 1.35 * Math.hypot(w, h) * (calm ? 1 : 1 - (1 - clamp((now - wave[2]) / 1.15)) ** 2.4) : -100, drift = now * .0035;
+  const clouds = CLOUDS.flatMap(([x, y, size, seed], i) => [((x + drift * (1 + i * .3)) % 1.5 - .25) * (w / h), y, size, seed]);
+  stage.draw({ cam: [c.unit * s, c.x * s, (h - c.y) * s, EYE], wave: wave ? [wave[0] * s, (h - wave[1]) * s, r * s] : [0, 0, -100], time: now, sun: SUN, balls, clouds, cords });
+}
+const CLOUDS = [[.36, .77, .105, 1], [.95, .915, .08, 2], [1.32, .66, .1, 3], [.12, .5, .085, 4], [.8, .34, .075, 5]];
+
+/* ---- words ---- */
+function say(line, how) {
+  ask.classList.remove('in', 'out'); void ask.offsetWidth;
+  $('ask-line').textContent = line; $('ask-how').textContent = how || ''; ask.classList.add('in'); ask.classList.toggle('loud', !how);
+}
+
+/* 1. what tired her last year is a balloon that nobody tied */
+let path = null;
+function letItFly() {
+  if (phase !== 'old') return;
+  tuneUp(); ask.classList.add('out');
+  if (calm || !stage) return finale();
+  phase = 'gone'; six.gone = seconds(); letGo(2.5); buzz([20, 30, 20, 30, 90]);
+  const x = wide ? 9 : 4.1, y = wide ? 3 : 5.4;
+  path = [six.at, [x, -1], [x * .3, y * .7], [-x, y * .3], [-x * .5, -y * .85], [x * .7, -y * .5], [x * .6, y * .8], [-x * .6, y], [-x * .9, -y * .2], [0, -y * .55], [x * .5, y * .2], [x * .1, y * 3]];
+}
+function flight(now) {
+  const t = (now - six.gone) / 2.5;
+  if (t >= 1) { six.goal = six.g = 0; phase = 'wait'; say(WORDS.gone); squeak(0, 1.3); began = now; cues = [[.95, newYear]]; return; }
+  const k = (t ** 1.12) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(k)), f = k - i, p = j => path[clamp(j, 0, path.length - 1)], old = six.at;
+  six.at = [0, 1].map(a => .5 * (2 * p(i)[a] + (p(i + 1)[a] - p(i - 1)[a]) * f + (2 * p(i - 1)[a] - 5 * p(i)[a] + 4 * p(i + 1)[a] - p(i + 2)[a]) * f * f + (3 * p(i)[a] - p(i - 1)[a] - 3 * p(i + 1)[a] + p(i + 2)[a]) * f ** 3)).concat(1.5);
+  const dx = six.at[0] - old[0], dy = six.at[1] - old[1];
+  six.r[2] = Math.atan2(dy, dx) + Math.PI * .5 + Math.sin(now * 47) * .35; six.w[2] = 0; six.r[1] = Math.sin(now * 23) * .7; six.air = 1 - .72 * t; six.g = six.goal = 1 - .5 * t;
+  if (Math.random() < .8) confetti([six.at[0] - dx * 2, six.at[1] - dy * 2, 1], 2, 3, { colours: [[1, 1, 1], [.9, .75, 1]], shapes: [1], size: [.05, .15], life: [.35, .7], heavy: [-.5, .5] });
+  for (const b of NUMBERS) if (b !== six && b !== seven) { const ex = b.at[0] - six.at[0], ey = b.at[1] - six.at[1], d = Math.hypot(ex, ey); if (d < 2.6 && now > (b.hit || 0)) { b.hit = now + .4; shove(b, ex * 4, ey * 4, -3, 5); squeak(0, .8); } }
+}
+
+/* 2. the new year is flat until she gives it some breath */
+function newYear() {
+  phase = 'new'; hint = seconds() + 1.2; say(WORDS.newLine, WORDS.newHow); seven.goal = 1; seven.gv = 5; bloop(4); $('go').setAttribute('aria-label', WORDS.newHow); placeGo();
+}
+function blow(now, dt) {
+  air = clamp(air + (holding ? dt / 2.3 : -dt * .07 * (air > .02)), 0, 1); breath(air);
+  seven.air = mix(seven.air, air * 1.12, 1 - Math.exp(-dt * 14)); seven.goal = 1 + .34 * air;
+  if (holding) { const k = .5 + air * 2.4; seven.o[0] += any(-1, 1) * .016 * k; seven.o[1] += any(-1, 1) * .016 * k; seven.r[2] += any(-1, 1) * .012 * k; if (Math.random() < .05) squeak(0, .8 + air * .8); }
+  const step = air > .82 ? 3 : air > .52 ? 2 : air > .22 ? 1 : 0;
+  if (!holding && seven.step && now - released > 1.1 && !$('ask-how').textContent) $('ask-how').textContent = WORDS.newHow;
+  if (step > (seven.step || 0)) { seven.step = step; say(WORDS.more[step - 1]); buzz(12); for (const b of NUMBERS) if (b !== seven && b !== six) shove(b, any(-1, 1), 2.5, 0, 1); }
+  if (air >= 1) burst(now);
+}
+
+/* 3. and then everything happens at once */
+const FIRST = 2.3, BLOOM = [0, 1.5, 2, 3, 4, 5.5, 6, 7, 8, 9.5, 10, 11];
+let typing = false;
+function morning() { typing = document.activeElement === $('go'); body_.classList.replace('evening', 'day'); document.querySelector('meta[name=theme-color]').content = '#3f9bff'; }
+function burst(now) {
+  phase = 'burst'; holding = false; breathe(false); ask.classList.add('out'); remember();
+  const at = seven.at, [px, py] = onScreen(at), edge = wide ? 11 : 5;
+  wave = [px, py, now]; bang(); buzz([40, 40, 80]);
+  confetti(at, 230, 30, { up: 5, life: [2.4, 4.6] }); confetti(at, 60, 17, { shapes: [3], colours: [linear('#ff2f6b'), linear('#ff86b8')], size: [.16, .28], up: 6 });
+  NUMBERS.forEach(b => { if (b !== six) { shove(b, (b.at[0] - at[0]) * 1.4, 9, 5, 4); b.goal = 1.12; } });
+  strikeUp(FIRST);
+  began = now;
+  cues = [
+    [.12, morning],
+    [.3, () => [-1, 1].forEach(s => confetti([s * edge, -6, 0], 70, 30, { cone: [Math.PI / 2 - s * -.42, .3] }))],
+    [1.15, () => { NUMBERS.forEach((b, i) => { b.leaving = began + 1.15 + i * .09; }); }],
+    [1.25, () => { travel('bouquet', 1.5); rise(1.3); }],
+    [1.75, () => { bow.goal = 1; bow.gv = 6; bloop(-5); }],
+    ...heads.map((h, i) => [FIRST + BLOOM[i] * BEAT, () => open(h)]),
+    [FIRST + 12 * BEAT, () => { heart.goal = 1; heart.gv = 7; thump(); splash(heart, [3]); leaves.concat(pearls).forEach(l => shove(l, 0, 2, 0, 2)); }],
+    ...name.map((l, i) => [FIRST + (13 + i) * BEAT, () => { l.goal = 1; l.gv = 6; l.o[1] = -3; bloop([4, 7, 12][i]); if (i === 2) { body_.classList.add('named'); confetti([l.at[0], l.at[1], 0], 50, 13); } }]),
+    [FIRST + 16.6 * BEAT, arrive],
+  ].sort((a, b) => a[0] - b[0]);
+}
+
+/* what goes on behind the curtain: stems shoot up, numbers float off, the heart comes closer and goes home again */
+let growing = null;
+function rise(duration) { growing = [seconds(), duration]; }
+function backstage(now, dt) {
+  if (growing) {
+    const t = (now - growing[0]) / growing[1]; world.lift = -17 * (1 - glide(t * 1.1));
+    heads.forEach((h, i) => { h.stem = smooth((now - growing[0] - .45 - i * .06) / 1.05); });
+    leaves.concat(pearls).forEach((l, i) => { if (!l.goal && now > growing[0] + 1 + i * .05) { l.goal = 1; l.gv = 5; } });
+    if (t > 3) growing = null;
+  }
+  for (const b of NUMBERS) if (b.leaving && now > b.leaving) { b.at[1] += dt * (3 + 15 * (now - b.leaving)); b.at[2] = -2; if (b.at[1] > 26) { b.leaving = 0; b.goal = b.g = 0; } }
+  if (heart.grow) { const [start, length, from, to] = heart.grow, k = calm ? 1 : (now - start) / length; heart.front = mix(from, to, clamp(k)); if (k >= 1) heart.grow = null; }
+  world.back = smooth(heart.front);
+}
+function open(h, quiet) {
+  h.goal = 1; h.gv = 7; h.laugh = seconds() + 1.5;
+  if (quiet) return;
+  bloop(SONG[Math.floor(h.i / 4)][h.i % 4] ?? 0, 0, .7); splash(h); nudge(h, 3.2); buzz(9);
+}
+const splash = (h, shapes = [1, 2]) => confetti(h.spot || h.at, 16, 9, { colours: [linear(h.tone), linear(h.light || '#ff8a9a'), [1, 1, 1]], shapes, size: [.09, .19], life: [.9, 1.7] });
+function nudge(h, force) {                                        // neighbours feel it too
+  for (const o of [...heads, heart]) if (o !== h) { const x = o.at[0] - h.at[0], y = o.at[1] - h.at[1], d = Math.hypot(x, y) || 1; if (d < 4.6) shove(o, x / d * force * (1 - d / 5), y / d * force * (1 - d / 5), 0, 1); }
+}
+function arrive() {
+  phase = 'play'; body_.classList.add('play', 'named'); $('talk').inert = false; cues = []; if (typing) $('next').focus();
+  if (!anotherDay) return tell(WORDS.play, WORDS.playMore, '#ff4f9a');
+  const today = new Date(), day = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2027, 0, 1)) / 864e5), all = WORDS.daily;
+  tell(all[((day % all.length) + all.length) % all.length], WORDS.today, '#ff4f9a');
+}
+/* straight to the bouquet: a visit on another day, or someone who prefers less movement */
+function finale() {
+  wave = [W / 2, H / 2, seconds() - 9]; morning(); NUMBERS.forEach(b => { b.goal = b.g = 0; }); scene = 'bouquet'; world.lift = 0; ask.classList.add('out'); remember();
+  heads.forEach(h => { h.stem = 1; }); began = seconds();
+  const all = [bow, ...leaves, ...pearls, ...name];
+  if (calm) { [...all, heart, ...heads].forEach(b => { b.goal = b.g = 1; }); arrive(); return; }
+  cues = [[.1, () => all.forEach(b => { b.goal = 1; })], ...heads.map((h, i) => [.25 + i * .07, () => open(h, true)]), [1.15, () => { heart.goal = 1; heart.gv = 6; }], [1.3, arrive]];
+}
+function remember() { try { localStorage.setItem(KEY, new Date().toDateString()); } catch (_) {} }
+
+/* ---- the flowers talk ---- */
+function tell(line, more, tone) {
+  $('line').textContent = line; $('more').textContent = more || ''; $('talk').style.setProperty('--tone', tone);
+  body_.classList.remove('said'); void $('talk').offsetWidth; body_.classList.add('said');
+}
+function touchFlower(h) {
+  tuneUp(); if (!lastBar) strikeUp(.7);
+  const now = seconds(); h.laugh = now + 1.7; h.qv += 9; shove(h, 0, 0, -7, 3); nudge(h, 4); splash(h); squeak(0, .9 + (h.i % 5) * .12); giggle([4, 7, 9, 5, 12][h.i % 5], .06); piano_(h.i); buzz(14);
+  h.read = true; spoken = h.i; $('dots').children[h.i].classList.add('on');
+  const left = heads.filter(o => !o.read).length;
+  const [who, line] = WORDS.flowers[h.name]; tell(line, left ? who : WORDS.allRead, h.tone);
+  if (left <= 9) heart.eager = 1;
+  if (!left) heart.beating = heart.beating || now + .4;
+}
+const piano_ = i => { if (audio) piano([0, 2, 4, 7, 9][i % 5] + (i > 5 ? 12 : 0), later(.03), .9); };
+function comeCloser() {
+  const z = 8, w = 1 - z / EYE, across = wide ? Math.min(W * .56, H * .86) : Math.min(W * .97, H * .62), room = H - (wide ? 0 : $('talk').offsetHeight + 20);
+  heart.big = across * w / cam.unit / 2.2; heart.near = inWorld(wide ? W * .32 : W / 2, wide ? H * .5 : Math.max(room * .5, across * .46), z);
+}
+function love() {
+  if (phase !== 'play') return;
+  tuneUp(); phase = 'love'; body_.classList.add('love'); $('dots').lastChild.classList.add('on'); heart.eager = 0; heart.qv += 8; thump(); buzz([30, 120, 30]); squeak(0, .7);
+  $('back').hidden = false; tell(WORDS.love, WORDS.comeBack, '#ff2b45'); comeCloser();
+  if (audio && band) band.gain.setTargetAtTime(BAND * .4, audio.currentTime, .3);
+  const start = seconds(); began = start; heart.beating = start + 1.1;
+  heart.grow = [start, 1.15, 0, 1];
+  cues = [
+    ...[1, 0, 4, 3, 5, 2].map((k, i) => [.85 + i * .16, () => { const l = loveWord[k]; l.goal = 1; l.gv = 8; l.o[2] = 1.5; if (audio) bell([0, 4, 7, 9, 12, 16][i], later(), 1.4); }]),
+    [1.0, () => confetti([0, 11, 3], 90, 13, { shapes: [3], colours: [linear('#ff2f6b'), linear('#ff86b8'), linear('#ffffff'), linear('#ffd23f')], size: [.14, .32], life: [4, 7], heavy: [2, 4], cone: [-Math.PI / 2, 1.5] })],
+    [1.9, () => { heads.forEach(h => { h.laugh = seconds() + 2; }); giggle(9); }],
+  ];
+  history.pushState({ love: true }, '');
+}
+function leaveLove() {
+  if (phase !== 'love') return;
+  phase = 'play'; cues = []; body_.classList.remove('love'); $('back').hidden = true; loveWord.forEach(l => { l.goal = 0; }); heart.beating = 0;
+  heart.grow = [seconds(), .9, 1, 0]; tell(WORDS.play, '', '#ff4f9a');
+  if (audio && band) band.gain.setTargetAtTime(BAND, audio.currentTime, .3);
+}
+
+/* ---- fingers ---- */
+const buzz = pattern => { if (navigator.vibrate) navigator.vibrate(pattern); };
+function under(px, py) {                                          // which balloon is under the finger?
+  let best = null, close = 1;
+  for (const h of [...heads, heart]) { if (!h.spot || h.g < .3) continue; const [x, y] = onScreen(h.spot), r = h.wide * cam.unit * (h === heart ? 1.0 : 1.08), d = Math.hypot(px - x, py - y) / r - (h.at[2] > .5 ? .12 : 0); if (d < close) { close = d; best = h; } }
+  return best;
+}
+$('stage').addEventListener('pointerdown', e => {
+  lastTouch = seconds(); pointer = inWorld(e.clientX, e.clientY); wake();
+  if (phase === 'old') {
+    const [x, y] = onScreen(six.at), d = Math.hypot(e.clientX - x, e.clientY - y);
+    if (d < six.size * cam.unit * 1.35) return letItFly();
+    tuneUp();
+    for (const b of NUMBERS) if (b !== six && b !== seven) { const [bx, by] = onScreen(b.at); if (Math.hypot(e.clientX - bx, e.clientY - by) < b.size * cam.unit * 1.15) { shove(b, any(-3, 3), 3, -8, 5); b.qv += 6; squeak(0, any(.8, 1.3)); } }
+    shove(six, 0, 5, 0, 5);                                       // "me, me!"
+  }
+  else if (phase === 'new') { hold(true); try { $('stage').setPointerCapture(e.pointerId); } catch (_) {} }
+  else if (phase === 'burst') { const h = under(e.clientX, e.clientY); if (h) { shove(h, 0, 0, -7, 3); h.qv += 9; squeak(); } else pop(e.clientX, e.clientY); }
+  else if (phase === 'play') { const h = under(e.clientX, e.clientY); if (h === heart) love(); else if (h) touchFlower(h); else if (name.some(l => l.spot && Math.hypot(...onScreen(l.spot).map((v, k) => v - [e.clientX, e.clientY][k])) < 1.4 * cam.unit)) sing(); else pop(e.clientX, e.clientY); }
+  else if (phase === 'love') { heart.qv += 9; shove(heart, 0, 0, 0, 2); thump(0, .9); confetti(inWorld(e.clientX, e.clientY, 11), 12, 8, { shapes: [3], colours: [linear('#ff2f6b'), linear('#ffb3d0'), [1, 1, 1]], size: [.13, .26], life: [1, 1.8] }); }
+});
+function sing() {                                                  // her name knows the song
+  tuneUp(); name.forEach((l, i) => { shove(l, any(-2, 2), 6, -5, 4); bloop([4, 7, 12][i], i * .08, .6); confetti(l.spot, 14, 8); });
+  if (beatNow() === null) strikeUp(1);
+}
+function pop(x, y) {                                               // even the empty sky answers
+  tuneUp(); confetti(inWorld(x, y, 3), 12, 6, { shapes: [2, 3], size: [.12, .24], life: [.9, 1.8], heavy: [-.6, 1] }); bloop(pick([0, 2, 4, 7, 9, 12]), 0, .5);
+}
+let released = 0;
+function hold(on) { if (phase !== 'new' && on) return; tuneUp(); holding = on; released = seconds(); breathe(on); if (on) { air = Math.min(1, air + .03); lastTouch = seconds(); } }
+for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, () => { if (holding) hold(false); });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) { pointer = inWorld(e.clientX, e.clientY); lastTouch = seconds(); wake(); } });
+for (const type of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(type, () => { if (audio) tuneUp(); }, { passive: true });      // phones only allow sound after a real tap
+addEventListener('contextmenu', e => { if (e.target === $('stage')) e.preventDefault(); });
 if (typeof DeviceOrientationEvent !== 'undefined' && !DeviceOrientationEvent.requestPermission) {
   let level = null;
   addEventListener('deviceorientation', e => {
-    if (e.gamma === null || phase === 'ask') return;
+    if (e.gamma === null || (phase !== 'play' && phase !== 'love')) return;
     level = level || [e.gamma, e.beta];
-    const x = e.gamma - level[0], y = e.beta - level[1];
-    if (Math.abs(x) + Math.abs(y) > 2.5) shine(Math.max(-1, Math.min(1, x / 24)) - .3, Math.max(-1, Math.min(1, y / 24)) - .5);
-    level = [mix(level[0], e.gamma, .01), mix(level[1], e.beta, .01)];
+    const x = clamp((e.gamma - level[0]) / 22, -1, 1), y = clamp((e.beta - level[1]) / 22, -1, 1);
+    if (Math.abs(x) + Math.abs(y) > .12 && !pointer) { world.tilt[0] = mix(world.tilt[0], x * .3, .2); world.tilt[1] = mix(world.tilt[1], -y * .22, .2); }
+    level = [mix(level[0], e.gamma, .012), mix(level[1], e.beta, .012)];
   });
 }
-function moveLight(now) {
-  if (aim && now - lastTouch > 3.5) aim = null;
-  const to = aim || (calm ? [-.4, -.62] : [-.38 + .42 * Math.sin(now * .55), -.62 + .16 * Math.cos(now * .43)]);
-  view.light = view.light.map((v, i) => mix(v, to[i], .07));
-}
+/* the same story with a keyboard */
+function placeGo() { const [x, y] = onScreen(six.tall && wide ? six.wide : six.tall); $('go').style.transform = `translate(${x}px,${y}px)`; }
+$('go').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (phase === 'old') letItFly(); else if (phase === 'new' && !e.repeat) hold(true); });
+$('go').addEventListener('keyup', () => { if (holding) hold(false); });
+$('next').onclick = () => { lastTouch = seconds(); if (phase === 'love') return; const h = heads.find(o => !o.read && o.i > spoken) || heads.find(o => !o.read); if (h) touchFlower(h); else if (stage) love(); else { $('line').textContent = WORDS.love; $('more').textContent = ''; } };
+const close = () => history.state && history.state.love ? history.back() : leaveLove();
+$('back').onclick = close; addEventListener('popstate', leaveLove);
+addEventListener('keydown', e => { if (e.key === 'Escape' && phase === 'love') close(); });
+$('sound').onclick = () => {
+  muted = !muted; body_.classList.toggle('muted', muted); $('sound').setAttribute('aria-label', muted ? WORDS.soundOn : WORDS.soundOff);
+  if (desk) desk.gain.setTargetAtTime(muted ? 0 : LOUD, audio.currentTime, .04);
+};
+$('again').onclick = () => { try { localStorage.removeItem(KEY); } catch (_) {} location.reload(); };
 
-/* ------------------------------------------------ the bee */
-const bee = { x: 0, y: 0, angle: 0, flap: 1, flown: 60, scale: 1 };
-let flight = null;
-function flyTo(month) {
-  const [x, y, r] = HOOP.places[month - 1], goal = [x + r * .5, y - r * .6];
-  if (!view.bee && calm) { Object.assign(bee, { x: goal[0], y: goal[1], angle: -2.4 }); view.bee = bee; return; }
-  const from = view.bee ? [bee.x, bee.y] : [HOOP.rx + 420, -360], dx = goal[0] - from[0], dy = goal[1] - from[1], d = Math.hypot(dx, dy);
-  if (d < 4) return;
-  const ux = dx / d, uy = dy / d, side = ux > 0 ? 1 : -1, r2 = Math.min(58, d * .3);
-  const spot = (along, off) => [from[0] + dx * along - uy * off * side, from[1] + dy * along + ux * off * side];
-  const knots = [from, spot(.2, -r2 * .7), spot(.45, -r2 * .2), spot(.45 + r2 / d, -r2 * 1.1), spot(.45, -r2 * 2), spot(.45 - r2 / d, -r2 * 1.1), spot(.5, -r2 * .1), spot(.8, r2 * .5), goal];
-  const line = [], at = i => knots[Math.max(0, Math.min(knots.length - 1, i))];
-  for (let i = 0; i < knots.length - 1; i++) for (let s = 0; s < 14; s++) {
-    const t = s / 14, [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    line.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - e[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + e[k]) * t ** 3)));
-  }
-  line.push(goal);
-  const marks = [0];
-  for (let i = 1; i < line.length; i++) marks.push(marks[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
-  const total = marks[marks.length - 1], duration = Math.min(2.6, .7 + total / 620);
-  const point = far => { let i = marks.findIndex(m => m >= far); if (i < 1) i = 1; const t = (far - marks[i - 1]) / (marks[i] - marks[i - 1] || 1); return [0, 1].map(k => mix(line[i - 1][k], line[i][k], t)); };
-  const dashes = [], when = far => { let lo = 0, hi = 1; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; smooth(m) * total < far ? lo = m : hi = m; } return lo * duration; };
-  for (let far = 6; far < total - 30; far += 15) {
-    const a = point(far), b = point(far + 8.5);
-    if ([a, b].every(p => Math.hypot(p[0] / (HOOP.rx - 10), p[1] / (HOOP.ry - 10)) < 1)) dashes.push([...a, ...b, when(far + 26)]);
-  }
-  if (stage) stage.trail(dashes);
-  flight = { point, total, duration, start: seconds(), turn: bee.angle };
-  view.bee = bee;
-}
-function moveBee(now) {
-  if (!flight) return;
-  const t = (now - flight.start) / flight.duration, far = smooth(t) * flight.total, [x, y] = flight.point(far), [ax, ay] = flight.point(Math.min(flight.total, far + 8));
-  const heading = Math.atan2(ay - y, ax - x), settle = smooth((t - .86) / .14);
-  bee.x = x; bee.y = y; bee.flown = now - flight.start;
-  if (t < .97) flight.turn = heading;
-  let rest = -2.35 - flight.turn; rest -= Math.round(rest / 6.2832) * 6.2832;
-  bee.angle = flight.turn + rest * settle;
-  bee.flap = t < 1 ? .62 + .38 * Math.sin(now * 75) : 1;
-  if (t >= 1) { flight = null; bee.flown = 60; }
-}
-
-/* ------------------------------------------------ music box */
-const LOUD = .8;
-let audio = null, desk = null, muted = false;
-const PITCH = n => 698.46 * 2 ** (n / 12);
-const TUNE = [-5, 0, 0, 0, 4, 2, 0, 2, 4, 0, 0, 4, 7, 9];                       // pick-up, twelve flowers, and where they land
-const REST = [[15, 9], [16, 7], [17.5, 4], [18, 4], [19, 0], [20, 2], [21.5, 0], [22, 2], [23, 4], [24, 0], [25.5, -3], [26, -3], [27, -5], [28, 0]];
-const UNDER = [[0, -24], [2, -17], [4, -24], [6, -14], [8, -24], [10, -17], [12, -19], [14, -12], [16, -24], [18, -17], [20, -24], [22, -14], [24, -22], [26, -17], [28, -24], [28, -17], [28, -8]];
-function tuneUp() {
-  const Context = window.AudioContext || window.webkitAudioContext;
-  if (audio && audio.state !== 'running') audio.resume();
-  if (audio || !Context) return;
-  audio = new Context();
-  if (audio.state === 'suspended') audio.resume();
-  desk = audio.createGain(); desk.gain.value = muted ? 0 : LOUD;
-  const press = audio.createDynamicsCompressor(), room = audio.createConvolver(), wet = audio.createGain();
-  const echo = audio.createBuffer(2, audio.sampleRate * 1.9, audio.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = echo.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3.2; }
-  room.buffer = echo; wet.gain.value = .3;
-  desk.connect(press); desk.connect(room); room.connect(wet); wet.connect(press); press.connect(audio.destination);
-}
-function pluck(n, when = 0, loud = 1) {
-  if (!audio) return;
-  const t = audio.currentTime + when, f = PITCH(n), low = n < -6;
-  for (const [ratio, level, ring] of low ? [[1, .3, 1.9], [2, .08, .9]] : [[1, .34, 1.7], [2, .09, .8], [3.01, .05, .4], [6.3, .035, .09]]) {
-    const tone = audio.createOscillator(), gain = audio.createGain();
-    tone.frequency.value = f * ratio;
-    gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(level * loud, t + .004); gain.gain.exponentialRampToValueAtTime(.0001, t + ring);
-    tone.connect(gain); gain.connect(desk); tone.start(t); tone.stop(t + ring + .05);
-  }
-}
-function play() {
-  const from = TIME.tap, beat = TIME.beat, first = TIME.first - from;
-  pluck(12, TIME.dot - from, .9); pluck(-12, TIME.dot - from, .8);
-  [-12, -8, -5, 0, 4, 7].forEach((n, i) => pluck(n, TIME.stems - from + i * .13, .42));
-  pluck(TUNE[0], first - beat, .8);
-  TIME.rhythm.forEach((b, i) => pluck(TUNE[i + 1], first + b * beat, i % 4 ? .8 : 1));
-  pluck(TUNE[13], first + 12 * beat);
-  REST.forEach(([b, n]) => pluck(n, first + b * beat, b === 28 ? 1 : .82));
-  UNDER.forEach(([b, n]) => pluck(n, first + b * beat, .62));
-}
-
-/* ------------------------------------------------ the frame loop: runs only while something moves */
-let looping = false, before = 0, pace = 16, odd = false, lastWake = 0;
-function wake() {
-  lastWake = seconds();
-  if (looping) return;
-  looping = true; before = 0;
-  if (quality < 1) sharpness(quality);
-  requestAnimationFrame(frame);
-}
-function paint() { if (stage) stage.draw({ ...view, x: eye.x * scale, y: eye.y * scale, zoom: eye.zoom * scale }); }
-function frame() {
-  const now = seconds(), gap = before ? now - before : 0;
-  if (phase === 'ask') view.time = Math.min(TIME.tap - .05, view.time + Math.min(.12, gap));
-  if (phase === 'show') { view.time = TIME.tap + now - sewnAt; story(); }
-  const sewing = phase === 'show' || (phase === 'ask' && view.time < TIME.tap - .06), busy = sewing || tween || spin || flight;
-  if (!busy && now - lastWake > 14) {                    // nothing left to move: one last picture at full sharpness, then rest
-    looping = false;
-    if (quality < 1) sharpness(1);
-    paint(); return;
-  }
-  if (gap && gap < .25) {                                // an older phone gets fewer pixels while things move
-    pace = mix(pace, gap * 1000, .06);
-    if (pace > 38 && quality > .7) { quality *= .85; pace = 18; sharpness(quality); }
-  }
-  before = now;
-  moveCamera(now); moveLight(now); moveBee(now);
-  if (spin) {
-    const k = calm ? 1 : glide((now - spin.start) / 1.25);
-    view.turn = mix(spin.from, spin.to, k);
-    if (k === 1) spin = null;
-  }
-  bee.scale = Math.min(1.55, Math.max(1, .7 / eye.zoom));   // still easy to spot when the whole hoop is in view
-  odd = !odd;
-  if (busy || odd) paint();
-  requestAnimationFrame(frame);
-}
-
-/* ------------------------------------------------ the show */
-let cues = [];
-function story() {
-  const t = view.time, up = smooth((t - TIME.thread) / (TIME.first + 1 - TIME.thread));
-  view.day = smooth((t - TIME.dawn[0]) / (TIME.dawn[1] - TIME.dawn[0]));
-  view.lamp = [mix(30, 0, up), mix(452, -20, up), mix(215, 520, up)];
-  if (view.day > .45 && body.classList.contains('night')) morning();
-  while (cues.length && cues[0][0] <= t) cues.shift()[1]();
-}
-function morning() {
-  body.classList.replace('night', 'day');
-  document.querySelector('meta[name=theme-color]').content = '#eadcc4';
-}
-function sew() {
-  if (phase !== 'ask') return;
-  try { localStorage.setItem('farah-2027', today.toDateString()); } catch (_) {}
-  tuneUp(); play();
-  if (navigator.vibrate) navigator.vibrate(14);
-  $('needle').classList.add('sew'); body.classList.remove('asking');
-  setTimeout(() => { $('ask').hidden = true; }, 900);
-  if (calm || !stage) return arrive();
-  phase = 'show'; sewnAt = seconds();
-  cues = [
-    [TIME.thread - .25, () => { $('needle').classList.remove('sew'); travel('bouquet', TIME.first - TIME.thread + 1.1); }],
-    ...WORDS.flowers.map(([month], i) => [TIME.first + TIME.rhythm[i] * TIME.beat, () => {
-      const m = $('month'); m.textContent = month; m.classList.remove('now'); void m.offsetWidth; m.classList.add('now');
-    }]),
-    [TIME.year + .5, arrive],
-  ].sort((a, b) => a[0] - b[0]);
-  wake();
-}
-function arrive() {
-  $('needle').classList.remove('sew');
-  $('sewn').textContent = WORDS.sewn;
-  $('again').hidden = false;
-  if (scene === 'name') scene = 'bouquet';
-  if (phase !== 'show') { Object.assign(view, { day: 1, time: 60 }); }
-  body.classList.remove('asking'); morning(); body.classList.add('bouquet'); $('month').textContent = '';
-  $('after').inert = false;
-  setTimeout(() => { if (scene === 'bouquet') flyTo(thisMonth); wake(); }, calm ? 0 : 900);
-  setTimeout(() => { phase = 'open'; Object.assign(view, { day: 1, time: 60 }); }, phase === 'show' ? 1800 : 0);
-  place(); wake();
-}
-
-/* ------------------------------------------------ reading a flower, or the back of the cloth */
-const paragraph = (text, tag = 'p') => { const p = document.createElement(tag); p.textContent = text; return p; };
-function show(label, title, text, letter) {
-  $('card-label').textContent = label; $('card-title').textContent = title;
-  $('card-text').replaceChildren(...text.map(t => paragraph(t)));
-  $('card-letter').className = letter.shut ? 'shut' : '';
-  $('card-letter').replaceChildren(...(letter.shut ? [document.createElement('i')] : []));      // the row of red crosses that keeps it shut
-  if (letter.from) $('card-letter').append(paragraph(letter.from, 'small'));
-  $('card-letter').append(paragraph(letter.text));
-  $('card-nav').hidden = scene === 'back'; $('card-nav').style.display = scene === 'back' ? 'none' : '';
-  document.querySelector('.cloth').scrollTop = 0;
-}
-function read(month) {
-  const first = !body.classList.contains('reading'), [name, flower, why, letter] = WORDS.flowers[month - 1];
-  scene = month;
-  show(name, flower, [why], isOpen(month) ? { from: WORDS.letterOf.replace('{month}', name), text: letter } : { shut: true, text: WORDS.shut.replace('{month}', name) });
-  const near = step => (month - 1 + step + 12) % 12;
-  $('previous').querySelector('span').textContent = WORDS.flowers[near(-1)][0]; $('next').querySelector('span').textContent = WORDS.flowers[near(1)][0];
-  $('previous').onclick = () => read(near(-1) + 1); $('next').onclick = () => read(near(1) + 1);
-  document.querySelectorAll('.start').forEach(s => s.classList.remove('start'));
-  reveal(first);
-  travel(month, first ? 1.3 : 1.5); flyTo(month); tuneUp(); pluck(TUNE[month], 0, .9);
-}
-function turnOver() {
-  scene = 'back';
-  show(WORDS.backLabel, WORDS.backTitle, WORDS.backText, { text: WORDS.backWish });
-  reveal(true);
-  travel('back', 1.25); spin = { from: view.turn, to: Math.PI, start: seconds() };
-  tuneUp(); [0, 4, 7].forEach((n, i) => pluck(n - 12, i * .11, .6));
-}
-function reveal(first) {
-  body.classList.remove('bouquet'); body.classList.add('reading');
-  $('after').inert = true; card.inert = false;
-  $('card-title').focus({ preventScroll: true });
-  if (first) history.pushState({ reading: true }, '');
-}
-function leave() {
-  if (!body.classList.contains('reading')) return;
-  const was = scene;
-  body.classList.remove('reading'); body.classList.add('bouquet');
-  $('after').inert = false; card.inert = true;
-  if (was === 'back') spin = { from: view.turn, to: 0, start: seconds() };
-  travel('bouquet', 1.2); place();
-  (was === 'back' ? $('turn') : $('spots').children[was - 1]).focus({ preventScroll: true });
-}
-addEventListener('popstate', leave);
-const close = () => history.state && history.state.reading ? history.back() : leave();
-
-/* ------------------------------------------------ keep it: a picture the size of her own screen */
-async function keep() {
-  const canvas = $('stage'), ratio = devicePixelRatio || 1, tall = screen.height >= screen.width;
-  let w = Math.round(screen.width * ratio), h = Math.round(screen.height * ratio);
-  if (!tall) { w = 1290; h = 2796; }
-  const fitted = Math.min(1, 3000 / Math.max(w, h)); w = Math.round(w * fitted); h = Math.round(h * fitted);
+/* ---- keep it: a picture the size of her own screen ---- */
+$('keep').onclick = async () => {
   let picture;
   if (stage) {
-    canvas.width = w; canvas.height = h;
-    const at = fit(WHOLE, [w * .025, h * .2, w * .975, h * .94]);
-    stage.draw({ ...view, ...at, turn: 0, time: 60, day: 1, light: [-.45, -.6], bee: view.bee && { ...bee, flap: 1, flown: 0 } });
-    picture = await new Promise(done => { canvas.toBlob(done, 'image/jpeg', .93); resize(); });
-  } else picture = await (await fetch('bouquet.jpg')).blob();
+    const ratio = devicePixelRatio || 1, tall = screen.height >= screen.width; let w = Math.round((tall ? screen.width : 430) * ratio), h = Math.round((tall ? screen.height : 932) * ratio);
+    if (!tall) { w = 1290; h = 2796; }
+    const less = Math.min(1, 2800 / h); w = Math.round(w * less); h = Math.round(h * less);
+    const sheet = Object.assign(document.createElement('canvas'), { width: w, height: h }), pen = sheet.getContext('2d'), now = seconds();
+    $('stage').width = w; $('stage').height = h;
+    const c = fit(NAMED, [w * .03, h * .2, w * .97, h * .93]), { cords, balls } = move(now, .001, null);
+    paint(now, cords, balls, c, 1, w, h); pen.drawImage($('stage'), 0, 0);
+    Object.assign(pen, { font: `700 ${Math.round(w * .068)}px Marhey`, textAlign: 'center', direction: 'rtl', lineJoin: 'round', lineWidth: w * .02, strokeStyle: '#2f86e6', fillStyle: '#fff' });
+    if (phase !== 'love') for (const ink of ['strokeText', 'fillText']) pen[ink](WORDS.hello, w / 2, c.y - 9.9 * c.unit);
+    sharpness(quality);
+    picture = await new Promise(done => sheet.toBlob(done, 'image/jpeg', .93));
+  } else picture = await (await fetch('bouquet-balloons.jpg')).blob();
   const file = new File([picture], 'farah-2027.jpg', { type: 'image/jpeg' });
   if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
     try { await navigator.share({ files: [file] }); return; } catch (error) { if (error.name === 'AbortError') return; }
   }
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: file.name });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-}
-
-/* ------------------------------------------------ begin */
-$('ask-line').textContent = inNewYear ? WORDS.askAfter : WORDS.askBefore;
-WORDS.flowers.forEach(([month, flower], i) => {
-  const spot = document.createElement('button');
-  spot.type = 'button'; spot.className = 'spot' + (i + 1 === thisMonth ? ' start' : ''); spot.setAttribute('aria-label', `${month}: ${flower}`);
-  spot.onclick = () => read(i + 1);
-  $('spots').append(spot);
-});
-$('dot').onclick = sew; $('stage').addEventListener('click', sew);
-$('turn').onclick = turnOver; $('keep').onclick = keep; $('close').onclick = close;
-$('sound').onclick = () => {
-  muted = !muted; body.classList.toggle('muted', muted);
-  $('sound').setAttribute('aria-label', muted ? WORDS.soundOn : WORDS.soundOff);
-  if (desk) desk.gain.setTargetAtTime(muted ? 0 : LOUD, audio.currentTime, .05);
 };
-$('again').onclick = () => { try { localStorage.removeItem('farah-2027'); } catch (_) {} location.reload(); };
-addEventListener('keydown', e => {
-  if (!body.classList.contains('reading')) return;
-  if (e.key === 'Escape') close();
-  if (scene !== 'back' && e.key === 'ArrowLeft') $('next').click();
-  if (scene !== 'back' && e.key === 'ArrowRight') $('previous').click();
-});
-let swipe = null;
-$('stage').addEventListener('pointerdown', e => { swipe = [e.clientX, e.clientY]; });
-$('stage').addEventListener('pointerup', e => {
-  if (!swipe || typeof scene !== 'number') return;
-  const dx = e.clientX - swipe[0], dy = e.clientY - swipe[1]; swipe = null;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy)) (dx > 0 ? $('next') : $('previous')).click();
-});
+
+/* ---- begin ---- */
+$('dots').append(...heads.map(h => { const i = document.createElement('i'); i.style.setProperty('--c', h.tone); return i; }), Object.assign(document.createElement('i'), { style: '--c:#ff2b45' }));
 document.addEventListener('visibilitychange', () => {
   if (desk) desk.gain.value = document.hidden || muted ? 0 : LOUD;
   if (document.hidden) return;
-  if (audio && audio.state !== 'running') audio.resume();
+  if (audio) tuneUp();
   wake();
 });
-addEventListener('resize', resize);
-$('stage').addEventListener('webglcontextrestored', wake);
-if (!stage) { $('stage').hidden = true; $('still').src = 'bouquet.jpg'; $('still').hidden = false; $('turn').hidden = true; }
-
-let seen = null;
-try { seen = localStorage.getItem('farah-2027'); } catch (_) {}
-resize(); Object.assign(eye, shot());
-if ((seen && seen !== today.toDateString()) || !stage) { phase = 'open'; scene = 'bouquet'; arrive(); Object.assign(eye, shot()); }   // back another day: her stitch is still there
+addEventListener('resize', resize); $('stage').addEventListener('webglcontextrestored', wake);
+try { const seen = localStorage.getItem(KEY); anotherDay = !!seen && seen !== new Date().toDateString(); } catch (_) {}
+resize(); Object.assign(cam, shot()); lastTouch = seconds();
+if (!stage) { $('stage').hidden = true; $('still').src = 'bouquet-balloons.jpg'; $('still').hidden = false; }
+if (!stage || anotherDay || query.has('bouquet')) finale();
+else {
+  say(WORDS.oldLine, WORDS.oldHow); $('go').setAttribute('aria-label', WORDS.oldHow); placeGo(); began = seconds();
+  cues = NUMBERS.slice(0, 4).map((b, i) => [.15 + i * .16, () => { b.goal = 1; b.gv = 7; }]);
+}
+wake();

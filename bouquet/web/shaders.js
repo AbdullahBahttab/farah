@@ -1,222 +1,249 @@
-/* ---- light and cloth, shared by every shader ---- */
+/* ---- light and air, shared by every shader ---- */
 const COMMON = `#version 300 es
 precision highp float;
-uniform vec3 uLight;            // direction towards the light
-uniform float uDay;             // 0 = the last night of 2026, 1 = the first morning of 2027
-uniform vec3 uLamp;             // the little lamp at night: x, y, how far it reaches
-uniform float uPixel;           // world units covered by one pixel
-const vec2 HOOP = vec2(__RX__, __RY__);
+uniform vec2 uScreen;                   // canvas size in pixels
+uniform vec4 uCam;                      // pixels per unit, where the middle of the world lands (x, y), distance of the eye
+uniform vec3 uWave;                     // the morning spreads as a circle: centre and radius in pixels
+uniform float uTime;
+uniform vec3 uSun;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
   vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
-vec3 keyLight(vec2 p){
-  vec2 d = (p - uLamp.xy) / (uLamp.z * vec2(1., .84));
-  vec3 lamp = vec3(1., .79, .53) * (1.3 * exp(-dot(d, d)) + .035);
-  return mix(lamp, mix(vec3(1.12, .66, .44), vec3(1.02, .97, .9), smoothstep(.35, 1., uDay)), uDay);   // the sun comes up warm
+float morning(vec2 pixel){ return smoothstep(-28., 28., uWave.z - distance(pixel, uWave.xy)); }
+vec3 skyAt(float h, float day){         // h: 0 at the bottom of the sky, 1 at the top
+  vec3 dusk = mix(vec3(1., .34, .22), vec3(.86, .1, .36), smoothstep(0., .34, h));
+  dusk = mix(dusk, vec3(.28, .05, .42), smoothstep(.26, .66, h)); dusk = mix(dusk, vec3(.055, .025, .22), smoothstep(.6, 1.05, h));
+  vec3 noon = mix(vec3(1., .46, .42), vec3(1., .74, .62), smoothstep(-.02, .2, h)); noon = mix(noon, vec3(.50, .86, .98), smoothstep(.16, .46, h));
+  noon = mix(noon, vec3(.12, .58, 1.), smoothstep(.4, .8, h)); noon = mix(noon, vec3(.03, .33, .9), smoothstep(.75, 1.1, h));
+  return mix(dusk, noon, day);
 }
-vec3 fillLight(){ return mix(vec3(.028, .042, .1), mix(vec3(.36, .27, .36), vec3(.36, .39, .44), smoothstep(.35, 1., uDay)), uDay); }
-vec3 finish(vec3 c){ c = c / (1. + max(c - .82, 0.) * .6); return sqrt(max(c, 0.)); }
+vec3 glowAt(float day){ return mix(vec3(1.22, .74, .60), vec3(1.16, 1.04, .9), day); }      // the light of the sun
+vec3 airAt(float day){ return mix(vec3(.70, .46, .84), vec3(.74, .84, .98), day); }          // and of everything around
+vec3 finish(vec3 c){ c = c / (1. + max(c - .8, 0.) * .55); return pow(max(c, 0.), vec3(1. / 2.2)); }
 `;
 
-/* ---- one stitch = one instance ---- */
-const STITCH_VS = COMMON + `
-layout(location=0) in vec2 corner;
-layout(location=1) in vec4 ends;
-layout(location=2) in float start;
-layout(location=3) in float width8;
-layout(location=4) in float bend;
-layout(location=5) in vec4 colour;      // rgb + a random grain
-layout(location=6) in vec2 kindOwner;
-uniform vec4 uView;                     // clip scale xy, clip offset xy
-uniform float uTime;
-uniform vec2 uFlip;                     // cos, sin of the turn
-uniform vec4 uPlace;                    // x, y, angle, scale (for the bee)
-uniform float uFlap;
-uniform float uCount;
-uniform bool uSolid;                    // first pass: only find out which stitch ends up on top
-out vec2 vLocal; flat out vec4 vShape; flat out vec4 vColour; flat out vec2 vDir; out vec3 vKey; flat out vec3 vFill;
+/* ---- balloons: every petal, leaf and letter is a flat outline filled with air ---- */
+const SKIN_VS = COMMON + `
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aLean;       // slope of the air pressure
+layout(location=2) in float aAir;
+layout(location=3) in vec4 m0;          // three columns, and the position in the fourth numbers
+layout(location=4) in vec4 m1;
+layout(location=5) in vec4 m2;
+layout(location=6) in vec4 inner;       // colour at the base + material
+layout(location=7) in vec4 outer;       // colour at the tip + how far it is blown up
+layout(location=8) in vec4 form;        // curl across, curl along, shade near the base, which flower it belongs to
+layout(location=9) in vec4 mood;        // for faces: look x, look y, laughing, eyes closed
+uniform vec3 uShape;                    // size, air, slope: undo the packing
+uniform float uSide;                    // +1 front, -1 back
+uniform vec4 uBalls[24];                // every flower head as a ball: its neighbours fall into its shade
+uniform int uBallCount;
+out vec2 vPos; out vec2 vLean; out float vAir; out vec3 vWorld; out vec2 vShade;
+flat out mat3 vTurn; flat out vec4 vInner; flat out vec4 vOuter; flat out vec4 vForm; flat out vec4 vMood; flat out float vSide;
 void main(){
-  float kind = kindOwner.x, half_ = width8 / 16., life = (uTime - start) / (kind == 1. ? 300. : 170.);
-  if (life <= 0. || (uSolid && kind == 2.)) { gl_Position = vec4(2., 2., 2., 1.); return; }
-  float grow = min(life, 1.);
-  float c = cos(uPlace.z), s = sin(uPlace.z);
-  mat2 turn = mat2(c, s, -s, c) * uPlace.w;
-  vec4 e = ends / 16.;
-  if (kindOwner.y > 200.) e.yw *= uFlap;                       // wings
-  vec2 a = turn * e.xy + uPlace.xy, b = turn * e.zw + uPlace.xy;
-  float opacity = 1.;
-  bool silk = kind < .5 || kind > 2.5;
-  if (silk) b = mix(a, b, 1. - (1. - grow) * (1. - grow));
-  if (kind == 1.) { float g = grow - 1.; half_ *= 1. + 2.9 * g * g * g + 1.9 * g * g; }
-  if (kind == 2.) { opacity = bend * grow; vec2 push = -uLight.xy * 5.5; a += push; b += push; }
-  vec2 d = b - a; float len = length(d);
-  vec2 dir = len > 1e-3 ? d / len : vec2(1., 0.);
-  float slim = .5 * uPixel, shown = max(half_, slim);          // hair-thin threads fade instead of flickering
-  if (silk) opacity *= min(1., half_ / slim);
-  float pad = shown + (kind == 2. ? 0. : .5 * uPixel);
-  vec2 at = vec2(mix(-pad, len + pad, corner.x), corner.y * pad);
-  float layer = .96 - 1.9 * float(gl_InstanceID + 1) / (uCount + 1.);
-  if (uSolid) {                          // only the part of the thread that is certainly opaque
-    float core = (kind == 1. ? .7 : 1.) * shown - .55 * uPixel, cutA = kind == 3. ? 3.4 * shown : 0., cutB = kind > 2.5 ? 3.4 * shown : 0.;
-    if (core <= 0. || opacity < .99 || len - cutA - cutB < 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
-    at = kind == 1. ? (corner * vec2(2., 1.) - vec2(1., 0.)) * core : vec2(mix(cutA, len - cutB, corner.x), corner.y * core);
-    layer += .8 / uCount;
+  vec2 p = aPos * uShape.x, g = aLean * uShape.z;
+  float air = max(aAir * uShape.y, 0.), root = sqrt(air), puff = outer.a;
+  vec3 local = vec3(p, uSide * puff * root + form.x * p.x * p.x + form.y * p.y * p.y);
+  vec3 P = m0.xyz * local.x + m1.xyz * local.y + m2.xyz * local.z + vec3(m0.w, m1.w, m2.w);
+  vTurn = mat3(cross(m1.xyz, m2.xyz), cross(m2.xyz, m0.xyz), cross(m0.xyz, m1.xyz));
+  vec3 N = normalize(vTurn * vec3(-puff * g - uSide * 4. * root * form.xy * p, uSide * 2. * root) + 1e-6);
+  float open = 1., sun = 1.;
+  for (int i = 0; i < uBallCount; i++) {
+    if (float(i) == form.w) continue;
+    vec3 d = uBalls[i].xyz - P; float far = dot(d, d), r = uBalls[i].w, along = dot(d, uSun);
+    open *= 1. - .8 * clamp(max(dot(N, d) / sqrt(far), 0.) * r * r / far, 0., 1.);
+    if (along > 0.) sun *= 1. - .62 * smoothstep(r * 1.25, r * .45, sqrt(max(far - along * along, 0.))) * smoothstep(0., r, along);
   }
-  vec2 p = a + dir * at.x + vec2(-dir.y, dir.x) * at.y;
-  vLocal = at; vShape = vec4(len, shown, kind, opacity); vDir = dir; vKey = keyLight(p); vFill = fillLight();
-  vColour = vec4(colour.rgb * colour.rgb * (.88 + .24 * colour.a), silk ? bend : colour.a);
-  float x = p.x * uFlip.x, depth = 1. + p.x * uFlip.y / 1900.;
-  gl_Position = vec4(vec2(x, p.y) * uView.xy + uView.zw * depth, layer * depth, depth);
+  vShade = vec2(open, sun);
+  vPos = p; vLean = g; vAir = air; vWorld = P; vInner = inner; vOuter = outer; vForm = form; vMood = mood; vSide = uSide;
+  float w = 1. - P.z / uCam.w;
+  gl_Position = vec4((P.xy * uCam.x * 2. + (uCam.yz * 2. - uScreen) * w) / uScreen, -P.z / 40. * w, w);
 }`;
 
-/* how much of a pixel the thread covers; long-and-short stitches thin out where they slip between their neighbours */
-const COVER = `
-in vec2 vLocal; flat in vec4 vShape;
-float cover(out float along, out float r){
-  float len = vShape.x, kind = vShape.z;
-  along = clamp(vLocal.x, 0., len);
-  float dist = length(vec2(vLocal.x - along, vLocal.y));
-  float tip = kind > 3.5 ? len - along : kind > 2.5 ? min(along, len - along) : 99.;
-  r = vShape.y * min(smoothstep(-vShape.y * .8, vShape.y * 5., tip) + .2, 1.);
-  return clamp((r - dist) / uPixel + .5, 0., 1.) * vShape.w;
+const SKIN_FS = COMMON + `
+in vec2 vPos; in vec2 vLean; in float vAir; in vec3 vWorld; in vec2 vShade;
+flat in mat3 vTurn; flat in vec4 vInner; flat in vec4 vOuter; flat in vec4 vForm; flat in vec4 vMood; flat in float vSide;
+out vec4 outColour;
+float pane(vec3 r, vec3 towards, vec2 size, float soft){       // a bright window somewhere in the room, mirrored in the skin
+  vec3 side = normalize(cross(vec3(0., 1., 0.), towards)), up = cross(towards, side);
+  float k = dot(r, towards); if (k <= .05) return 0.;
+  vec2 q = smoothstep(size + soft, size - soft, abs(vec2(dot(r, side), dot(r, up)) / k));
+  return q.x * q.y;
+}
+vec3 room(vec3 r, float day){                                  // what a shiny skin sees around it: the sky, in three broad strokes
+  vec3 low = mix(vec3(.62, .13, .30), vec3(1., .66, .56), day), level = mix(vec3(.60, .09, .40), vec3(.66, .88, .94), day), high = mix(vec3(.12, .04, .30), vec3(.07, .46, .96), day);
+  return r.y < 0. ? mix(level, low, min(-r.y * 1.6, 1.)) : mix(level, high, r.y);
+}
+float blob(vec2 p, vec2 size){ return length(p / size) - 1.; }
+void main(){
+  float day = morning(gl_FragCoord.xy), root = sqrt(max(vAir, 0.)), puff = vOuter.a, kind = vInner.a;
+  vec2 p = vPos, g = vLean;
+  vec3 n = vec3(-puff * g - vSide * 4. * root * vForm.xy * p, vSide * (2. * root + .012));
+  bool foil = kind > .5 && kind < 1.5, face = kind > 1.5 && kind < 3.5, leaf = kind > 3.5 && kind < 4.5;
+  float slack = clamp(1.25 - puff, 0., 1.);                    // a balloon that needs air is full of creases
+  if (foil) {
+    vec2 to = g / max(dot(g, g), 1e-5), seam = p - to * vAir, along = normalize(vec2(-g.y, g.x) + 1e-6);
+    float near = exp(-vAir / max(dot(g, g), 1e-4) * 9.);
+    float a = noise((seam + along * .03) * 11.) - noise((seam - along * .03) * 11.);
+    float b = noise(p * 5. + 3.) - noise(p * 5. + 3. + along * .12);
+    n.xy += along * (a * near * (.55 + slack * 1.4) * .34 + b * slack * 1.5) * (.12 + length(n)) + (vec2(noise(p * 7. + 1.), noise(p * 7. + 9.)) - .5) * slack * slack * 1.3 * length(n);
+  }
+  if (leaf) n.x += sign(p.x) * .5 * exp(-abs(p.x) * 26.) * root * 2.;
+  vec3 N = normalize(vTurn * n), V = normalize(vec3(0., 0., uCam.w) - vWorld), R = reflect(-V, N);
+  float nv = clamp(dot(N, V), 0., 1.), rim = (1. - nv) * (1. - nv), lit = dot(N, uSun); rim *= rim;
+  float t = face ? length(p) : clamp(p.y, 0., 1.);
+  vec3 base = mix(vInner.rgb, vOuter.rgb, foil ? .5 + .5 * clamp(p.y, -1., 1.) : smoothstep(face ? .2 : .05, face ? 1. : .95, t));
+  float depth = face || foil ? 1. : mix(1. - vForm.z, 1., smoothstep(.0, .62, t));       // petals are darker where they meet
+  float open = vShade.x * depth, sun = mix(.45, 1., vShade.y) * mix(.6, 1., depth);
+  vec3 glow = glowAt(day), air = airAt(day);
+
+  if (face) {                                                  // two eyes, a smile, warm cheeks
+    vec2 q = p * vec2(1., 1.) - vMood.xy * .13; float laugh = vMood.z, blink = vMood.w, soft = fwidth(p.x) * 1.4;
+    vec3 ink = kind > 2.5 ? vec3(1., .93, .8) : vec3(.085, .02, .06);
+    vec2 e = vec2(abs(q.x) - .34, q.y - .12);
+    float eye = blob(e, vec2(.115, mix(.175, .02, blink))), bow = abs(length(e + vec2(0., .1)) - .15) - .042;
+    float eyes = mix(smoothstep(soft * 8., -soft * 8., eye), smoothstep(soft, -soft, max(bow, -(e.y + .06))), step(.5, laugh));
+    float shine = smoothstep(.02, -.02, length(e - vec2(-.035, .065)) - .04) * step(laugh, .5) * step(blink, .5);
+    vec2 m = q - vec2(0., -.17); float smile = abs(length(m) - .26) - .038; smile = max(smile, m.y + .085);
+    float mouth = max(length(m * vec2(1., .92)) - .27, m.y + .01), tongue = length(m - vec2(0., -.26)) - .17;
+    float cheek = smoothstep(.2, .02, length(vec2(abs(q.x) - .62, (q.y + .12) * 1.25)));
+    base = mix(base, vec3(1., .2, .3), cheek * .5 * step(kind, 2.5) + cheek * .35 * step(2.5, kind));
+    if (vSide > 0.) {
+      base = mix(base, ink, eyes); base = mix(base, vec3(1.), shine);
+      if (laugh > .5) { base = mix(base, kind > 2.5 ? vec3(.3, .02, .05) : vec3(.42, .02, .08), smoothstep(soft, -soft, mouth)); base = mix(base, vec3(1., .3, .36), smoothstep(soft, -soft, max(tongue, mouth + .02))); }
+      else base = mix(base, ink, smoothstep(soft, -soft, smile));
+    }
+  }
+
+  float windowA = pane(R, normalize(vec3(-.52, .62, .62)), vec2(.30, .36), .035);
+  float windowB = pane(R, normalize(vec3(.8, -.1, .45)), vec2(.10, .5), .09);
+  vec3 colour;
+  if (foil) {
+    vec3 tint = mix(base, vec3(1.), .03 + .1 * rim);
+    vec3 seen = room(R, day); seen = mix(seen, vec3(dot(seen, vec3(.3, .55, .15))), .72);      // foil keeps its own colour
+    colour = seen * tint * 1.3 * mix(.4, 1., open) + base * (.2 + .5 * max(lit, 0.) * sun) * glow;
+    colour += (windowA * 1.5 + windowB * .55) * mix(tint, vec3(1.), .55) + pow(max(dot(R, uSun), 0.), 60.) * 1.1;
+  } else {
+    float wrap = clamp(.5 + .5 * lit, 0., 1.); wrap *= sqrt(wrap);
+    colour = base * (air * (.42 + .24 * N.y) * open + glow * wrap * .92 * sun);
+    colour += base * base * (1. - nv) * .38 * glow * open;     // light that wandered inside the skin and comes out at the edge
+    colour += room(R, day) * (.035 + .42 * rim) * open;
+    colour += (windowA * (leaf ? .3 : .62) + windowB * .16) * mix(.3, 1., open) + pow(max(dot(R, uSun), 0.), 90.) * .5 * sun;
+  }
+  outColour = vec4(finish(colour), 1.);
 }`;
 
-const SOLID_FS = COMMON + `out vec4 outColour; void main(){ outColour = vec4(1.); }`;
-
-const STITCH_FS = COMMON + COVER + `
-flat in vec4 vColour; flat in vec2 vDir; in vec3 vKey; flat in vec3 vFill;
-uniform float uBack;
+/* ---- strings and stems: a soft tube from a to b ---- */
+const CORD_VS = COMMON + `
+layout(location=0) in vec2 aAt;         // along 0..1, across -1..1
+layout(location=1) in vec4 from;        // xyz + thickness
+layout(location=2) in vec4 bend;        // control point + sway
+layout(location=3) in vec4 to;          // xyz + how much of it is there yet
+layout(location=4) in vec4 colour;      // rgb + shine
+out float vAcross; out float vAlong; flat out vec4 vColour; flat out vec2 vNormal; out float vDepth;
+void main(){
+  float t = aAt.x * to.w, s = 1. - t;
+  vec3 b = bend.xyz + vec3(sin(uTime * 1.3 + bend.x * 3. + t * 4.) * bend.w, 0., 0.);
+  vec3 P = s * s * from.xyz + 2. * s * t * b + t * t * to.xyz, T = 2. * s * (b - from.xyz) + 2. * t * (to.xyz - b);
+  vec2 side = normalize(vec2(-T.y, T.x) + 1e-5);
+  P.xy += side * aAt.y * from.w;
+  vAcross = aAt.y; vAlong = t; vColour = colour; vNormal = side; vDepth = P.y;
+  float w = 1. - P.z / uCam.w;
+  gl_Position = vec4((P.xy * uCam.x * 2. + (uCam.yz * 2. - uScreen) * w) / uScreen, -P.z / 40. * w, w);
+}`;
+const CORD_FS = COMMON + `
+in float vAcross; in float vAlong; flat in vec4 vColour; flat in vec2 vNormal; in float vDepth;
 out vec4 outColour;
 void main(){
-  float len = vShape.x, kind = vShape.z;
-  if (kind == 2.) {
-    float a = max(0., 1. - length(vec2(vLocal.x - clamp(vLocal.x, 0., len), vLocal.y)) / vShape.y);
-    outColour = vec4(0., .004, .012, 1.) * (a * a * (3. - 2. * a) * vShape.w * mix(.9, 1., uDay));
-    return;
-  }
-  float along, r, seen = cover(along, r);
-  vec3 L = uLight, H = normalize(L + vec3(0., 0., 1.)), colour = vColour.rgb, lit;
-  float detail = smoothstep(4., 11., 2. * r / uPixel);         // plies appear only when there is room for them
-  if (kind == 1.) {                                            // French knot: a little coil seen from above
-    vec2 q = vLocal / r; float d2 = min(dot(q, q), 1.);
-    vec3 N = vec3(q * .92, sqrt(1. - d2 * .84));
-    float groove = 1.;
-    if (detail > 0.) { float ring = fract(sqrt(d2) * 2.1 - atan(q.y, q.x) / 6.2831853 - vColour.a); groove = smoothstep(0., .28, ring) * smoothstep(1., .72, ring); }
-    float body = mix(.86, .5 + .5 * groove, .35 + .65 * detail);
-    float shine = pow(max(dot(N, H), 0.), 26.) * (.4 + .6 * groove), rim = mix(1., .5, smoothstep(.55, 1., d2));
-    lit = colour * (vFill * rim + vKey * max(dot(N, L), 0.) * 1.02) * body + vKey * mix(colour, vec3(1.), .55) * shine * .34;
-  } else {                                                     // silk: light runs along the thread, not off it
-    float y = clamp(vLocal.y / r, -1., 1.), z = sqrt(1. - y * y), s = len > 0. ? along / len : .5;
-    float slope = vColour.a * .95 + .62 * (1. - 2. * s), cs = cos(slope), sn = sin(slope);
-    vec3 T = vec3(vDir * cs, sn), N = vec3(vec2(-vDir.y, vDir.x) * y - vDir * sn * z, cs * z);
-    float tl = dot(T, L), th = dot(T, H);
-    float diffuse = sqrt(max(0., 1. - tl * tl)) * (.42 + .58 * max(dot(N, L), 0.));
-    float shine = pow(max(0., 1. - th * th), 17.) * (.25 + .75 * z);
-    float ends = kind > 2.5 ? smoothstep(-1.4, 1.6, along / vShape.y) : smoothstep(-.4, 2.6, min(along, len - along) / r);
-    float body = mix(.60, 1., z) * mix(.62, 1., ends);
-    if (detail > 0.) {
-      float twist = .5 + .5 * sin(6.2831853 * (along / (r * 3.1) + y * .42)), fibre = sin(y * 17. + along * .5 + colour.r * 90.) * sin(y * 7. - along * .23);
-      body *= mix(1., .8 + .2 * twist + .06 * fibre, detail); shine *= mix(1., .55 + .6 * twist, detail);
-    }
-    lit = colour * (vFill + vKey * diffuse * 1.05) * body + vKey * mix(colour, vec3(1.), .32) * shine * .46 * ends;
-  }
-  outColour = vec4(finish(lit * mix(1., .8, uBack)), 1.) * seen;
-}`;
-
-/* ---- the wall, the cloth and the wooden hoop ---- */
-const PLANE_VS = COMMON + `
-layout(location=0) in vec2 corner;
-uniform vec4 uView; uniform vec2 uFlip; uniform vec2 uHalf; uniform vec2 uMiddle;
-out vec2 vWorld;
-void main(){
-  vec2 p = uMiddle + (vec2(corner.x * 2. - 1., corner.y)) * uHalf;
-  vWorld = p;
-  float depth = 1. + p.x * uFlip.y / 1900.;
-  gl_Position = vec4(vec2(p.x * uFlip.x, p.y) * uView.xy + uView.zw * depth, .99 * depth, depth);
-}`;
-
-const WALL_FS = COMMON + `
-in vec2 vWorld; uniform float uTurn; out vec4 outColour;
-float ellipse(vec2 p, vec2 r){ float a = length(p / r), b = length(p / (r * r)); return a * (a - 1.) / b; }
-void main(){
-  vec2 p = vWorld;
-  if (uTurn > .999 && ellipse(p, HOOP) < 34.) { outColour = vec4(0., 0., 0., 1.); return; }     // hidden behind the hoop
-  float grain = noise(p * .02) * .6 + noise(p * .2) * .4;
-  vec3 plaster = vec3(.915, .80, .665) * (.965 + .07 * grain);
-  // morning sun through a window
-  vec2 q = p - vec2(-170., -250.); q = abs(vec2(q.x + q.y * .42, q.y - q.x * .16));
-  float sun = smoothstep(590., 470., q.x) * smoothstep(800., 670., q.y) * smoothstep(6., 46., q.x) * smoothstep(6., 46., abs(q.y - 250.));
-  vec3 day = plaster * mix(vec3(.86, .865, .89), vec3(1.09, 1.03, .93), sun);
-  vec3 night = plaster * (vec3(.016, .024, .055) + vec3(1., .7, .4) * .05 * exp(-dot(p - uLamp.xy, p - uLamp.xy) / 3e5));
-  vec2 thrown = p + uLight.xy * mix(58., 74., uDay);
-  float shadow = 1. - smoothstep(-34., 46., ellipse(thrown, vec2((HOOP.x + 40.) * uTurn + 1., HOOP.y + 40.)));
-  day *= mix(vec3(1.02, .66, .56), vec3(1.), smoothstep(.3, 1., uDay));
-  vec3 c = mix(night, day, uDay) * (1. - .42 * shadow);
+  float day = morning(gl_FragCoord.xy), z = sqrt(max(1. - vAcross * vAcross, 0.));
+  vec3 N = vec3(vNormal * vAcross, z), glow = glowAt(day), air = airAt(day);
+  float wrap = pow(clamp(.5 + .5 * dot(N, uSun), 0., 1.), 1.5);
+  vec3 R = reflect(vec3(0., 0., -1.), N);
+  vec3 c = vColour.rgb * (air * .5 + glow * wrap * .85) + pow(max(dot(R, normalize(vec3(-.5, .6, .62))), 0.), 24.) * vColour.a;
   outColour = vec4(finish(c), 1.);
 }`;
 
-const CLOTH_FS = COMMON + `
-in vec2 vWorld; uniform float uBack; out vec4 outColour;
-float ellipse(vec2 p, vec2 r){ float a = length(p / r), b = length(p / (r * r)); return a * (a - 1.) / b; }
-float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
-const vec3 WARP = vec3(.072, .175, .285), WEFT = vec3(.175, .315, .415);
-vec3 cloth(vec2 p){
-  const float yarn = 3.1;
-  float near = 1. - smoothstep(.2, .55, uPixel / yarn);
-  float streak = noise(vec2(p.x * .13, p.y * .009)), weave = noise(vec2(p.x * .008, p.y * .15) + 4.);
-  vec3 warp = WARP * (.8 + .4 * streak), weft = WEFT * (.8 + .4 * weave);
-  vec3 far = mix(warp, weft, .5) * .86 * (.95 + .1 * noise(p * .32));
-  if (near <= 0.) return far;
-  // no two yarns are equally thick, and none is perfectly straight
-  vec2 g = p / yarn + vec2(streak, weave) * 1.1, id = floor(g), f = fract(g) - .5;
-  warp *= .78 + .44 * hash(vec2(id.x, 7.)); weft *= .78 + .44 * hash(vec2(3., id.y));
-  float over = mod(id.x + id.y, 2.) * 2. - 1.;
-  float warpHigh = (1. - 3. * f.x * f.x) + over * .62 * cos(f.y * 3.1416), weftHigh = (1. - 3. * f.y * f.y) - over * .62 * cos(f.x * 3.1416);
-  float top = smoothstep(-.22, .22, warpHigh - weftHigh), high = max(warpHigh, weftHigh);
-  float fuzz = .84 + .32 * noise(p * vec2(1.7, 2.3) + 40.);
-  return mix(far, mix(weft, warp, top) * (.34 + .52 * clamp(high, 0., 1.7)) * fuzz * 1.13, near);
-}
+/* ---- the sky behind it all ---- */
+const SKY_VS = `#version 300 es
+layout(location=0) in vec2 aAt;
+void main(){ gl_Position = vec4(aAt * 2. - 1., .9999, 1.); }`;
+const SKY_FS = COMMON + `
+uniform vec4 uClouds[5];                // x, y, size (in screen heights), seed
+out vec4 outColour;
+const vec2 PUFFS[6] = vec2[6](vec2(-1.02, .25), vec2(-.62, .40), vec2(-.12, .56), vec2(.36, .46), vec2(.74, .35), vec2(1.06, .22));
 void main(){
-  vec2 p = vWorld;
-  float d = ellipse(p, HOOP);
-  vec3 L = uLight, key = keyLight(p), H = normalize(L + vec3(0., 0., 1.));
-  vec2 out_ = normalize(p / (HOOP * HOOP));
-  vec4 result = vec4(0.);
-  // brass screw on top of the hoop
-  vec2 q = p - vec2(0., -(HOOP.y + 27.));
-  float lugs = min(box(q - vec2(-17., 0.), vec2(9., 17.), 3.), box(q - vec2(17., 0.), vec2(9., 17.), 3.));
-  float bolt = box(q - vec2(4., -5.), vec2(38., 4.2), 2.), knob = box(q - vec2(47., -5.), vec2(7., 11.), 3.);
-  float brass = min(lugs, min(bolt, knob));
-  const float WOOD = 38.;
-  if (d < 0.) {
-    float crease = d > -150. ? noise(vec2(atan(p.y, p.x) * 26., 3.)) * exp(d / 34.) : 0.;
-    vec3 c = cloth(p) * (1. - .35 * crease);
-    float shade = smoothstep(-10., 12., ellipse(p + L.xy * 15., HOOP)) * .5 + .32 * exp(d / 16.);
-    c = c * (fillLight() + key * (.30 + .72 * L.z)) * (1. - shade) * mix(1., .9, uBack);
-    result = vec4(finish(c), 1.);
+  vec2 at = gl_FragCoord.xy * 2.; float day = morning(at), h = at.y / uScreen.y;
+  vec3 c = skyAt(h, day);
+  vec2 d = (at - uCam.yz) / uScreen.y; float far = length(d);
+  float rays = smoothstep(.46, .54, .5 + .5 * sin(atan(d.y, d.x) * 14. + uTime * .16));
+  c += day * rays * .075 * smoothstep(.95, .1, far) * vec3(1., .93, .7);
+  c += mix(vec3(.5, .1, .1), vec3(.32, .26, .12), day) * exp(-far * far * 5.);
+  if (day < 1.) {                                              // the last evening still has a few stars
+    vec2 cell = floor(at / uScreen.y * 26.), f = fract(at / uScreen.y * 26.) - .5; float r = hash(cell);
+    f += (vec2(hash(cell + 3.), hash(cell + 7.)) - .5) * .6;
+    c += (1. - day) * step(.86, r) * smoothstep(.09, .0, length(f)) * smoothstep(.45, .8, h) * (.55 + .45 * sin(uTime * 2. + r * 90.)) * vec3(1., .86, .9);
   }
-  float ring = smoothstep(-.5, .5, (d - .0) / uPixel) * smoothstep(.5, -.5, (d - WOOD) / uPixel);
-  if (ring > 0.) {
-    float t = clamp(d / WOOD, 0., 1.), tilt = (t - .5) * 2.; tilt = sign(tilt) * pow(abs(tilt), 3.2) * .88;
-    vec3 N = normalize(vec3(out_ * tilt, sqrt(1. - tilt * tilt)));
-    float arc = atan(p.x / HOOP.x, p.y / HOOP.y) * 550.;            // the ring is joined at the top, under the screw
-    float lines = noise(vec2(arc * .011, d * .42 + 2.6 * noise(vec2(arc * .006, 5.)))), pores = noise(vec2(arc * .16, d * 2.2));
-    vec3 wood = mix(vec3(.76, .52, .29), vec3(.56, .33, .155), smoothstep(.35, .8, lines)) * (.9 + .16 * pores);
-    float diffuse = max(dot(N, L), 0.), shine = pow(max(dot(N, H), 0.), 40.);
-    float crack = smoothstep(0., 3.4, d);
-    vec3 c = wood * (fillLight() + key * diffuse * 1.04) * mix(.25, 1., crack) + key * shine * .13;
-    result = mix(result, vec4(finish(c), 1.), ring);
+  for (int i = 0; i < 5; i++) {
+    vec4 k = uClouds[i]; vec2 q = (at / uScreen.y - k.xy) / k.z;
+    if (abs(q.x) > 1.6 || abs(q.y) > 1.1) continue;
+    q.x *= mod(k.w, 2.) < 1. ? 1. : -1.;
+    float top = -1.; vec2 lean = vec2(0.);
+    for (int j = 0; j < 6; j++) {
+      float s = hash(vec2(k.w, float(j))), r = PUFFS[j].y * (.9 + .25 * s);
+      vec2 m = q - vec2(PUFFS[j].x + .1 * s - .05, r * .72 - .4);                                // round on top, flat below
+      float up = r * r - dot(m, m), melt = clamp(.5 + .5 * (up - top) / .04, 0., 1.);         // neighbouring puffs melt into each other
+      top = mix(top, up, melt) + .04 * melt * (1. - melt); lean = mix(lean, m / r, melt);
+    }
+    float flat_ = q.y + .43; top = min(top, flat_ * .5); lean.y = mix(-.75, lean.y, smoothstep(.0, .3, flat_));
+    float edge = smoothstep(0., .02 + 3. / (uScreen.y * k.z), top);
+    vec3 N = normalize(vec3(lean, sqrt(max(1.05 - dot(lean, lean), .02))));
+    float wrap = clamp(.5 + .5 * dot(N, normalize(vec3(-.4, .7, .6))), 0., 1.);
+    vec3 puff = mix(mix(vec3(.62, .13, .5), vec3(1.05, .5, .52), wrap), mix(vec3(.70, .84, 1.05), vec3(1.16, 1.12, 1.08), smoothstep(.1, .8, wrap)), day);
+    c = mix(c, puff, edge * mix(.6, .97, day));
   }
-  float metal = smoothstep(.6, -.6, brass / uPixel);
-  if (metal > 0.) {
-    float curve = bolt < min(lugs, knob) ? (q.y + 5.) / 4.2 : knob < lugs ? (q.y + 5.) / 11. : q.y / 24.;
-    float thread = bolt < min(lugs, knob) ? .75 + .25 * sin(q.x * 2.2) : knob < lugs ? .8 + .2 * sin(q.y * 3.4) : 1.;
-    vec3 N = normalize(vec3(0., curve * .85, 1.));
-    vec3 c = vec3(.78, .52, .2) * (fillLight() + key * max(dot(N, L), 0.)) * thread + key * pow(max(dot(N, H), 0.), 30.) * vec3(1., .85, .5) * .5;
-    result = mix(result, vec4(finish(c), 1.), metal);
-  }
-  if (result.a <= 0.) discard;
-  outColour = vec4(result.rgb, 1.) * result.a;
+  outColour = vec4(finish(c) + (hash(gl_FragCoord.xy) - .5) / 160., 1.);
+}`;
+const HANG_FS = `#version 300 es
+precision highp float;
+uniform vec2 uScreen; uniform sampler2D uSky;
+out vec4 outColour;
+void main(){ outColour = vec4(texture(uSky, gl_FragCoord.xy / uScreen).rgb, 1.); }`;
+
+/* ---- confetti ---- */
+const BIT_VS = COMMON + `
+layout(location=0) in vec2 aAt;
+layout(location=1) in vec4 from;        // xyz + when
+layout(location=2) in vec4 speed;       // xyz + size
+layout(location=3) in vec4 colour;      // rgb + shape: 0 paper, 1 round, 2 petal, 3 heart
+layout(location=4) in vec4 seed;        // spin, phase, how long it lives, how heavy it is
+out vec2 vAt; flat out vec4 vColour; flat out vec3 vNormal; out float vFade;
+void main(){
+  float t = uTime - from.w, life = seed.z;
+  if (t < 0. || t > life) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  float drag = 2.1, slow = (1. - exp(-drag * t)) / drag;
+  vec3 P = from.xyz + speed.xyz * slow - vec3(0., seed.w * (t - slow) / drag * 2.4, 0.);
+  P.x += sin(t * 2.6 + seed.y * 6.28) * .28 * min(t, 1.); 
+  float a = seed.x * t + seed.y * 6.28, b = seed.x * .7 * t + seed.y * 20.;
+  vec3 X = vec3(cos(a), sin(a), 0.), Y = vec3(-sin(a) * cos(b), cos(a) * cos(b), sin(b));
+  vec2 q = aAt * 2. - 1.; float grow = min(t * 9., 1.);
+  P += (X * q.x * (colour.a < .5 ? .62 : 1.) + Y * q.y) * speed.w * grow;
+  vAt = q; vColour = colour; vNormal = cross(X, Y); vFade = smoothstep(life, life - .5, t);
+  float w = 1. - P.z / uCam.w;
+  gl_Position = vec4((P.xy * uCam.x * 2. + (uCam.yz * 2. - uScreen) * w) / uScreen, -P.z / 40. * w, w);
+}`;
+const BIT_FS = COMMON + `
+in vec2 vAt; flat in vec4 vColour; flat in vec3 vNormal; in float vFade;
+out vec4 outColour;
+void main(){
+  vec2 q = vAt; float d;
+  if (vColour.a < .5) d = max(abs(q.x), abs(q.y)) - .96;
+  else if (vColour.a < 1.5) d = length(q) - .96;
+  else if (vColour.a < 2.5) d = length(vec2(q.x * (1.5 + .5 * q.y), q.y)) - .95;
+  else { q = vec2(abs(q.x), q.y + .25) * 1.02; d = q.x + q.y > 1. ? length(q - vec2(.25, .75)) - .3535 : min(length(q - vec2(0., 1.)), length(q - .5 * max(q.x + q.y, 0.))) * sign(q.x - q.y); d *= 1.3; }
+  float edge = smoothstep(fwidth(d), -fwidth(d), d) * vFade;
+  if (edge < .01) discard;
+  float lit = abs(dot(vNormal, normalize(vec3(-.35, .6, .72)))), flash = pow(lit, 22.);
+  outColour = vec4(finish(vColour.rgb * (.78 + .5 * lit) + .03 + flash * .5), 1.) * edge;
 }`;
